@@ -1,0 +1,56 @@
+# Phase 2 & Phase 3 Configuration: Behavioural Features, Isolation Forest, SHAP & Graph Analysis
+paths:
+  processed_dir: "data/processed"
+  features_dir: "data/features"
+  phase2_artifacts_dir: "artifacts/phase2"
+  phase3_artifacts_dir: "artifacts/phase3"
+
+behavioural_features:
+  # Include historical prior-only cross-border ratio (computed strictly from past txns)
+  include_historical_crossborder_ratio: true
+  low_history_min_txns: 3
+  cold_start_default_ratio: 1.0
+
+isolation_forest:
+  n_estimators: 200
+  max_samples: 4096
+  contamination: 0.005
+  max_features: 1.0
+  random_seed: 42
+  # Evaluate both normal-only (is_fraud == 0) and full-train reference populations
+  reference_population: "legitimate_only"
+
+xgboost:
+  n_estimators: 400
+  max_depth: 6
+  learning_rate: 0.05
+  subsample: 0.8
+  colsample_bytree: 0.8
+  min_child_weight: 5
+  reg_alpha: 0.1
+  reg_lambda: 1.0
+  eval_metric: "aucpr"
+  n_jobs: -1
+  random_seed: 42
+
+shap:
+  background_sample_size: 200
+  explain_sample_size: 1000
+  top_k_reasons: 4
+
+threshold_selection:
+  target_fpr: 0.01
+
+graph:
+  # Feasibility thresholds to decide whether GraphSAGE adds genuine signal over tabular+graph features
+  min_shared_beneficiaries: 50
+  min_shared_beneficiary_ratio: 0.02
+  min_largest_component_size: 25
+  min_repeated_edge_ratio: 0.10
+  # Only train GraphSAGE if feasible AND torch_geometric is installed
+  enable_graphsage_if_feasible: true
+  graphsage:
+    hidden_channels: 32
+    epochs: 15
+    lr: 0.005
+    random_seed: 42

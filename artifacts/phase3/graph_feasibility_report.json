@@ -1,0 +1,42 @@
+{
+  "num_unique_senders": 1360,
+  "num_unique_beneficiaries": 36365,
+  "num_unique_directed_edges": 36368,
+  "num_repeated_relationships": 11516,
+  "repeated_edge_ratio": 0.316652,
+  "num_shared_beneficiaries": 3,
+  "shared_beneficiary_ratio": 8.2e-05,
+  "num_connected_components": 1357,
+  "largest_component_size": 129,
+  "median_component_size": 25.0,
+  "top_10_component_sizes": [
+    129,
+    70,
+    69,
+    68,
+    68,
+    68,
+    66,
+    66,
+    65,
+    65
+  ],
+  "pct_isolated_or_sparse_entities": 0.96387,
+  "fraud_distribution": {
+    "multi_sender_component_txns": 659,
+    "multi_sender_component_fraud_rate": 0.0,
+    "single_sender_component_txns": 124389,
+    "single_sender_component_fraud_rate": 0.002388,
+    "shared_beneficiary_txns": 29,
+    "shared_beneficiary_fraud_rate": 0.0
+  },
+  "feasibility_checks": {
+    "has_sufficient_shared_beneficiaries": false,
+    "has_sufficient_shared_ratio": false,
+    "has_non_trivial_component": true,
+    "has_repeated_relationships": true,
+    "multi_sender_components_exist": true
+  },
+  "is_gnn_justified": false,
+  "decision_reason": "Graph connectivity is sparse or predominantly star-shaped (failed checks: ['has_sufficient_shared_beneficiaries', 'has_sufficient_shared_ratio']). Per Section 12 fallback policy, defer GraphSAGE from the mandatory pipeline and feed chronological NetworkX/DSU graph statistics into XGBoost while retaining visualization."
+}

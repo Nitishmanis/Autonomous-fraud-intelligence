@@ -1,0 +1,56 @@
+# Phase 4 & Phase 5 Configuration: Ensemble, Calibration, Risk Engine, API & Monitoring
+paths:
+  features_dir: "data/features"
+  simulations_dir: "data/simulations"
+  phase2_artifacts_dir: "artifacts/phase2"
+  phase3_artifacts_dir: "artifacts/phase3"
+  phase4_artifacts_dir: "artifacts/phase4"
+  phase5_artifacts_dir: "artifacts/phase5"
+  database_url: "sqlite:///./artifacts/fraud_system.db"
+
+ensemble:
+  # Illustrative initial weights when GraphSAGE is deferred (renormalized)
+  initial_weights:
+    xgboost: 0.85
+    isolation_forest: 0.15
+    graphsage: 0.0
+  # Compare xgb_only vs weighted_ensemble vs logistic_stacking on validation data
+  optimize_on_validation: true
+  min_xgb_weight: 0.70
+
+calibration:
+  method: "isotonic"   # "isotonic" or "sigmoid"
+  n_bins: 10
+
+risk_decision:
+  # Configurable operational cost assumptions (Section 27)
+  missed_fraud_cost_multiplier: 1.0
+  investigation_cost_eur: 15.0
+  genuine_disruption_cost_eur: 25.0
+  max_review_capacity_per_10k: 120
+  target_fpr: 0.01
+  # Threshold multipliers relative to validation-calibrated operating threshold
+  low_risk_factor: 0.35
+  manual_review_factor: 1.0
+  high_risk_factor: 2.5
+
+monitoring:
+  window_size_txns: 10000
+  min_mature_samples: 200
+  min_mature_frauds: 10
+  cooldown_windows: 2
+  psi_warning_threshold: 0.10
+  psi_critical_threshold: 0.25
+  ks_pvalue_threshold: 0.01
+  js_warning_threshold: 0.10
+  recall_drop_warning: 0.08
+  recall_drop_critical: 0.15
+  max_permitted_fpr: 0.02
+  max_review_workload_per_10k: 180.0
+  component_disagreement_threshold: 0.45
+
+delayed_labels:
+  # Simulated label confirmation delays (explicitly documented as simulated)
+  flagged_fraud_delay_hours: 24
+  missed_fraud_delay_hours: 168
+  genuine_confirmation_delay_hours: 168

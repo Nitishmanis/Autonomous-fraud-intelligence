@@ -1,0 +1,48 @@
+# Phases 6, 7 & 8 Configuration: RAG, LLM Gateway, Autonomous Agents, LangGraph & Registry
+paths:
+  features_dir: "data/features"
+  simulations_dir: "data/simulations"
+  experiments_dir: "data/experiments"
+  knowledge_docs_dir: "knowledge_base/documents"
+  chroma_dir: "artifacts/chroma_db"
+  checkpoints_db: "artifacts/langgraph_checkpoints.db"
+  phase4_artifacts_dir: "artifacts/phase4"
+  phase5_artifacts_dir: "artifacts/phase5"
+  phase6_8_artifacts_dir: "artifacts/phase6_8"
+  experiments_artifacts_dir: "artifacts/experiments"
+
+rag:
+  collection_name: "fraud_knowledge_base"
+  embedding_model: "all-MiniLM-L6-v2"
+  chunk_size: 700
+  chunk_overlap: 100
+  top_k: 4
+
+llm_gateway:
+  # Supported providers: "mock", "gemini", "groq", "openai", "ollama"
+  # Defaults to "mock" if no cloud API key is configured.
+  provider: "mock"
+  model: "gemini/gemini-2.0-flash"
+  fallback_provider: "mock"
+  temperature: 0.1
+  timeout_seconds: 30
+  max_retries: 2
+  base_retry_delay_seconds: 1.0
+  max_llm_calls: 30
+  max_total_tokens: 120000
+  max_api_cost_usd: 2.00
+
+orchestration:
+  max_iterations: 3
+  max_hypotheses_per_iteration: 5
+  max_experiments: 15
+  max_training_duration_sec: 120
+
+acceptance_criteria:
+  # Candidate selection & independent holdout validation gates
+  min_recall_improvement: 0.01
+  max_fpr_increase: 0.005
+  max_permitted_fpr: 0.02
+  max_review_workload_per_10k: 180.0
+  max_segment_recall_drop: 0.05
+  max_inference_latency_ms: 50.0

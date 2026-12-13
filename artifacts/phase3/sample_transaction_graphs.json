@@ -1,0 +1,1136 @@
+[
+  {
+    "transaction_id": "FRD_0005055",
+    "reference_timestamp": "2024-08-30T12:01:00",
+    "hops": 2,
+    "node_count": 30,
+    "edge_count": 29,
+    "disclaimer": "Connected components represent observed historical transfer relationships only and do not imply that all connected accounts form fraudulent networks.",
+    "nodes": [
+      {
+        "id": "B::NL2135621175103105",
+        "node_type": "beneficiary",
+        "raw_id": "NL2135621175103105",
+        "is_target_sender": false,
+        "is_target_beneficiary": false,
+        "x": -0.144,
+        "y": 0.9973
+      },
+      {
+        "id": "B::NL6094445962973303",
+        "node_type": "beneficiary",
+        "raw_id": "NL6094445962973303",
+        "is_target_sender": false,
+        "is_target_beneficiary": false,
+        "x": 0.6014,
+        "y": 0.3129
+      },
+      {
+        "id": "B::NL2916747727270018",
+        "node_type": "beneficiary",
+        "raw_id": "NL2916747727270018",
+        "is_target_sender": false,
+        "is_target_beneficiary": false,
+        "x": -0.4204,
+        "y": -0.8574
+      },
+      {
+        "id": "B::PL71089436664705471996130695",
+        "node_type": "beneficiary",
+        "raw_id": "PL71089436664705471996130695",
+        "is_target_sender": false,
+        "is_target_beneficiary": true,
+        "x": -0.9061,
+        "y": 0.4098
+      },
+      {
+        "id": "B::NL2827471769678945",
+        "node_type": "beneficiary",
+        "raw_id": "NL2827471769678945",
+        "is_target_sender": false,
+        "is_target_beneficiary": false,
+        "x": 0.3707,
+        "y": 0.5926
+      },
+      {
+        "id": "B::NL2235170807214497",
+        "node_type": "beneficiary",
+        "raw_id": "NL2235170807214497",
+        "is_target_sender": false,
+        "is_target_beneficiary": false,
+        "x": -0.7257,
+        "y": 0.6986
+      },
+      {
+        "id": "B::ES5904590670619338951683",
+        "node_type": "beneficiary",
+        "raw_id": "ES5904590670619338951683",
+        "is_target_sender": false,
+        "is_target_beneficiary": false,
+        "x": 0.9067,
+        "y": -0.4856
+      },
+      {
+        "id": "B::NL3140437417166621",
+        "node_type": "beneficiary",
+        "raw_id": "NL3140437417166621",
+        "is_target_sender": false,
+        "is_target_beneficiary": false,
+        "x": -0.6879,
+        "y": -0.719
+      },
+      {
+        "id": "B::NL7742693593756620",
+        "node_type": "beneficiary",
+        "raw_id": "NL7742693593756620",
+        "is_target_sender": false,
+        "is_target_beneficiary": false,
+        "x": -0.5262,
+        "y": 0.4084
+      },
+      {
+        "id": "B::NL8325251082759151",
+        "node_type": "beneficiary",
+        "raw_id": "NL8325251082759151",
+        "is_target_sender": false,
+        "is_target_beneficiary": false,
+        "x": 0.2797,
+        "y": -0.5164
+      },
+      {
+        "id": "B::NL5866728504701225",
+        "node_type": "beneficiary",
+        "raw_id": "NL5866728504701225",
+        "is_target_sender": false,
+        "is_target_beneficiary": false,
+        "x": 0.5024,
+        "y": -0.8526
+      },
+      {
+        "id": "B::NL1225739114677999",
+        "node_type": "beneficiary",
+        "raw_id": "NL1225739114677999",
+        "is_target_sender": false,
+        "is_target_beneficiary": false,
+        "x": -0.4303,
+        "y": -0.3992
+      },
+      {
+        "id": "B::NL9705826086578209",
+        "node_type": "beneficiary",
+        "raw_id": "NL9705826086578209",
+        "is_target_sender": false,
+        "is_target_beneficiary": false,
+        "x": 0.104,
+        "y": 0.8388
+      },
+      {
+        "id": "B::NL7369836493250526",
+        "node_type": "beneficiary",
+        "raw_id": "NL7369836493250526",
+        "is_target_sender": false,
+        "is_target_beneficiary": false,
+        "x": -0.629,
+        "y": 0.0146
+      },
+      {
+        "id": "B::NL9977004434528453",
+        "node_type": "beneficiary",
+        "raw_id": "NL9977004434528453",
+        "is_target_sender": false,
+        "is_target_beneficiary": false,
+        "x": 0.2086,
+        "y": -0.9636
+      },
+      {
+        "id": "B::NL8694343762671450",
+        "node_type": "beneficiary",
+        "raw_id": "NL8694343762671450",
+        "is_target_sender": false,
+        "is_target_beneficiary": false,
+        "x": 0.6414,
+        "y": -0.586
+      },
+      {
+        "id": "B::IT7754512018012508596353906",
+        "node_type": "beneficiary",
+        "raw_id": "IT7754512018012508596353906",
+        "is_target_sender": false,
+        "is_target_beneficiary": false,
+        "x": -0.4447,
+        "y": 0.8587
+      },
+      {
+        "id": "B::NL9787266650544847",
+        "node_type": "beneficiary",
+        "raw_id": "NL9787266650544847",
+        "is_target_sender": false,
+        "is_target_beneficiary": false,
+        "x": 0.9107,
+        "y": 0.4164
+      },
+      {
+        "id": "B::NL6189550492316846",
+        "node_type": "beneficiary",
+        "raw_id": "NL6189550492316846",
+        "is_target_sender": false,
+        "is_target_beneficiary": false,
+        "x": -0.126,
+        "y": -1.0
+      },
+      {
+        "id": "B::NL2311532324439104",
+        "node_type": "beneficiary",
+        "raw_id": "NL2311532324439104",
+        "is_target_sender": false,
+        "is_target_beneficiary": false,
+        "x": 0.8924,
+        "y": -0.1858
+      },
+      {
+        "id": "B::NL2200450753736147",
+        "node_type": "beneficiary",
+        "raw_id": "NL2200450753736147",
+        "is_target_sender": false,
+        "is_target_beneficiary": false,
+        "x": -0.9762,
+        "y": 0.0973
+      },
+      {
+        "id": "S::ACC_006482",
+        "node_type": "sender",
+        "raw_id": "ACC_006482",
+        "is_target_sender": true,
+        "is_target_beneficiary": false,
+        "x": 0.0015,
+        "y": -0.0017
+      },
+      {
+        "id": "B::NL2581843653363529",
+        "node_type": "beneficiary",
+        "raw_id": "NL2581843653363529",
+        "is_target_sender": false,
+        "is_target_beneficiary": false,
+        "x": -0.1687,
+        "y": 0.5821
+      },
+      {
+        "id": "B::NL7912097742067290",
+        "node_type": "beneficiary",
+        "raw_id": "NL7912097742067290",
+        "is_target_sender": false,
+        "is_target_beneficiary": false,
+        "x": 0.5547,
+        "y": -0.0855
+      },
+      {
+        "id": "B::NL1186776740710796",
+        "node_type": "beneficiary",
+        "raw_id": "NL1186776740710796",
+        "is_target_sender": false,
+        "is_target_beneficiary": false,
+        "x": -0.0878,
+        "y": -0.6667
+      },
+      {
+        "id": "B::NL7394134620015197",
+        "node_type": "beneficiary",
+        "raw_id": "NL7394134620015197",
+        "is_target_sender": false,
+        "is_target_beneficiary": false,
+        "x": 0.9923,
+        "y": 0.0926
+      },
+      {
+        "id": "B::NL6622728436690412",
+        "node_type": "beneficiary",
+        "raw_id": "NL6622728436690412",
+        "is_target_sender": false,
+        "is_target_beneficiary": false,
+        "x": 0.7014,
+        "y": 0.7199
+      },
+      {
+        "id": "B::NL7564062354984281",
+        "node_type": "beneficiary",
+        "raw_id": "NL7564062354984281",
+        "is_target_sender": false,
+        "is_target_beneficiary": false,
+        "x": 0.3864,
+        "y": 0.9553
+      },
+      {
+        "id": "B::NL2406009440746050",
+        "node_type": "beneficiary",
+        "raw_id": "NL2406009440746050",
+        "is_target_sender": false,
+        "is_target_beneficiary": false,
+        "x": -0.8128,
+        "y": -0.4546
+      },
+      {
+        "id": "B::NL7698440408218232",
+        "node_type": "beneficiary",
+        "raw_id": "NL7698440408218232",
+        "is_target_sender": false,
+        "is_target_beneficiary": false,
+        "x": -0.9685,
+        "y": -0.2212
+      }
+    ],
+    "edges": [
+      {
+        "source": "S::ACC_006482",
+        "target": "B::ES5904590670619338951683",
+        "tx_count": 1,
+        "total_amount": 327.05,
+        "avg_amount": 327.05,
+        "is_current_edge": false
+      },
+      {
+        "source": "S::ACC_006482",
+        "target": "B::IT7754512018012508596353906",
+        "tx_count": 21,
+        "total_amount": 2450.14,
+        "avg_amount": 116.67,
+        "is_current_edge": false
+      },
+      {
+        "source": "S::ACC_006482",
+        "target": "B::NL1186776740710796",
+        "tx_count": 18,
+        "total_amount": 3530.81,
+        "avg_amount": 196.16,
+        "is_current_edge": false
+      },
+      {
+        "source": "S::ACC_006482",
+        "target": "B::NL1225739114677999",
+        "tx_count": 1,
+        "total_amount": 32.5,
+        "avg_amount": 32.5,
+        "is_current_edge": false
+      },
+      {
+        "source": "S::ACC_006482",
+        "target": "B::NL2135621175103105",
+        "tx_count": 1,
+        "total_amount": 793.0,
+        "avg_amount": 793.0,
+        "is_current_edge": false
+      },
+      {
+        "source": "S::ACC_006482",
+        "target": "B::NL2200450753736147",
+        "tx_count": 1,
+        "total_amount": 130.12,
+        "avg_amount": 130.12,
+        "is_current_edge": false
+      },
+      {
+        "source": "S::ACC_006482",
+        "target": "B::NL2235170807214497",
+        "tx_count": 18,
+        "total_amount": 2998.45,
+        "avg_amount": 166.58,
+        "is_current_edge": false
+      },
+      {
+        "source": "S::ACC_006482",
+        "target": "B::NL2311532324439104",
+        "tx_count": 1,
+        "total_amount": 118.99,
+        "avg_amount": 118.99,
+        "is_current_edge": false
+      },
+      {
+        "source": "S::ACC_006482",
+        "target": "B::NL2406009440746050",
+        "tx_count": 1,
+        "total_amount": 26.2,
+        "avg_amount": 26.2,
+        "is_current_edge": false
+      },
+      {
+        "source": "S::ACC_006482",
+        "target": "B::NL2581843653363529",
+        "tx_count": 1,
+        "total_amount": 25.27,
+        "avg_amount": 25.27,
+        "is_current_edge": false
+      },
+      {
+        "source": "S::ACC_006482",
+        "target": "B::NL2827471769678945",
+        "tx_count": 1,
+        "total_amount": 121.2,
+        "avg_amount": 121.2,
+        "is_current_edge": false
+      },
+      {
+        "source": "S::ACC_006482",
+        "target": "B::NL2916747727270018",
+        "tx_count": 1,
+        "total_amount": 29.58,
+        "avg_amount": 29.58,
+        "is_current_edge": false
+      },
+      {
+        "source": "S::ACC_006482",
+        "target": "B::NL3140437417166621",
+        "tx_count": 1,
+        "total_amount": 118.12,
+        "avg_amount": 118.12,
+        "is_current_edge": false
+      },
+      {
+        "source": "S::ACC_006482",
+        "target": "B::NL5866728504701225",
+        "tx_count": 15,
+        "total_amount": 3399.72,
+        "avg_amount": 226.65,
+        "is_current_edge": false
+      },
+      {
+        "source": "S::ACC_006482",
+        "target": "B::NL6094445962973303",
+        "tx_count": 1,
+        "total_amount": 117.8,
+        "avg_amount": 117.8,
+        "is_current_edge": false
+      },
+      {
+        "source": "S::ACC_006482",
+        "target": "B::NL6189550492316846",
+        "tx_count": 1,
+        "total_amount": 112.24,
+        "avg_amount": 112.24,
+        "is_current_edge": false
+      },
+      {
+        "source": "S::ACC_006482",
+        "target": "B::NL6622728436690412",
+        "tx_count": 1,
+        "total_amount": 128.02,
+        "avg_amount": 128.02,
+        "is_current_edge": false
+      },
+      {
+        "source": "S::ACC_006482",
+        "target": "B::NL7369836493250526",
+        "tx_count": 14,
+        "total_amount": 2517.91,
+        "avg_amount": 179.85,
+        "is_current_edge": false
+      },
+      {
+        "source": "S::ACC_006482",
+        "target": "B::NL7394134620015197",
+        "tx_count": 18,
+        "total_amount": 1217.51,
+        "avg_amount": 67.64,
+        "is_current_edge": false
+      },
+      {
+        "source": "S::ACC_006482",
+        "target": "B::NL7564062354984281",
+        "tx_count": 1,
+        "total_amount": 96.43,
+        "avg_amount": 96.43,
+        "is_current_edge": false
+      },
+      {
+        "source": "S::ACC_006482",
+        "target": "B::NL7698440408218232",
+        "tx_count": 1,
+        "total_amount": 132.76,
+        "avg_amount": 132.76,
+        "is_current_edge": false
+      },
+      {
+        "source": "S::ACC_006482",
+        "target": "B::NL7742693593756620",
+        "tx_count": 15,
+        "total_amount": 3279.86,
+        "avg_amount": 218.66,
+        "is_current_edge": false
+      },
+      {
+        "source": "S::ACC_006482",
+        "target": "B::NL7912097742067290",
+        "tx_count": 1,
+        "total_amount": 22.02,
+        "avg_amount": 22.02,
+        "is_current_edge": false
+      },
+      {
+        "source": "S::ACC_006482",
+        "target": "B::NL8325251082759151",
+        "tx_count": 10,
+        "total_amount": 1402.83,
+        "avg_amount": 140.28,
+        "is_current_edge": false
+      },
+      {
+        "source": "S::ACC_006482",
+        "target": "B::NL8694343762671450",
+        "tx_count": 1,
+        "total_amount": 352.26,
+        "avg_amount": 352.26,
+        "is_current_edge": false
+      },
+      {
+        "source": "S::ACC_006482",
+        "target": "B::NL9705826086578209",
+        "tx_count": 1,
+        "total_amount": 75.91,
+        "avg_amount": 75.91,
+        "is_current_edge": false
+      },
+      {
+        "source": "S::ACC_006482",
+        "target": "B::NL9787266650544847",
+        "tx_count": 1,
+        "total_amount": 120.94,
+        "avg_amount": 120.94,
+        "is_current_edge": false
+      },
+      {
+        "source": "S::ACC_006482",
+        "target": "B::NL9977004434528453",
+        "tx_count": 1,
+        "total_amount": 144.16,
+        "avg_amount": 144.16,
+        "is_current_edge": false
+      },
+      {
+        "source": "S::ACC_006482",
+        "target": "B::PL71089436664705471996130695",
+        "tx_count": 3,
+        "total_amount": 318.75,
+        "avg_amount": 106.25,
+        "is_current_edge": true
+      }
+    ]
+  },
+  {
+    "transaction_id": "FRD_0003330",
+    "reference_timestamp": "2024-08-30T12:34:00",
+    "hops": 2,
+    "node_count": 14,
+    "edge_count": 13,
+    "disclaimer": "Connected components represent observed historical transfer relationships only and do not imply that all connected accounts form fraudulent networks.",
+    "nodes": [
+      {
+        "id": "B::IT1202730069657560074339844",
+        "node_type": "beneficiary",
+        "raw_id": "IT1202730069657560074339844",
+        "is_target_sender": false,
+        "is_target_beneficiary": false,
+        "x": 0.2964,
+        "y": 0.9455
+      },
+      {
+        "id": "S::ACC_007712",
+        "node_type": "sender",
+        "raw_id": "ACC_007712",
+        "is_target_sender": true,
+        "is_target_beneficiary": false,
+        "x": 0.0036,
+        "y": 0.0031
+      },
+      {
+        "id": "B::IT4465144538000529940954917",
+        "node_type": "beneficiary",
+        "raw_id": "IT4465144538000529940954917",
+        "is_target_sender": false,
+        "is_target_beneficiary": false,
+        "x": -0.8578,
+        "y": -0.5506
+      },
+      {
+        "id": "B::IT5320957434253745555143857",
+        "node_type": "beneficiary",
+        "raw_id": "IT5320957434253745555143857",
+        "is_target_sender": false,
+        "is_target_beneficiary": false,
+        "x": -0.9037,
+        "y": 0.4073
+      },
+      {
+        "id": "B::IT4852655856072024040377247",
+        "node_type": "beneficiary",
+        "raw_id": "IT4852655856072024040377247",
+        "is_target_sender": false,
+        "is_target_beneficiary": false,
+        "x": 0.936,
+        "y": 0.3013
+      },
+      {
+        "id": "B::IT2237257569711397332235032",
+        "node_type": "beneficiary",
+        "raw_id": "IT2237257569711397332235032",
+        "is_target_sender": false,
+        "is_target_beneficiary": false,
+        "x": -0.1841,
+        "y": 0.9568
+      },
+      {
+        "id": "B::IT3471894206242453044640353",
+        "node_type": "beneficiary",
+        "raw_id": "IT3471894206242453044640353",
+        "is_target_sender": false,
+        "is_target_beneficiary": false,
+        "x": 0.9393,
+        "y": -0.1683
+      },
+      {
+        "id": "B::IT1377041700314193700986840",
+        "node_type": "beneficiary",
+        "raw_id": "IT1377041700314193700986840",
+        "is_target_sender": false,
+        "is_target_beneficiary": false,
+        "x": -0.426,
+        "y": -0.6995
+      },
+      {
+        "id": "B::IT8140771958587523871044273",
+        "node_type": "beneficiary",
+        "raw_id": "IT8140771958587523871044273",
+        "is_target_sender": false,
+        "is_target_beneficiary": false,
+        "x": -0.5492,
+        "y": 0.6945
+      },
+      {
+        "id": "B::IT3435880670224307594076533",
+        "node_type": "beneficiary",
+        "raw_id": "IT3435880670224307594076533",
+        "is_target_sender": false,
+        "is_target_beneficiary": false,
+        "x": 0.3809,
+        "y": -0.8664
+      },
+      {
+        "id": "B::IT7069430908461277086632773",
+        "node_type": "beneficiary",
+        "raw_id": "IT7069430908461277086632773",
+        "is_target_sender": false,
+        "is_target_beneficiary": false,
+        "x": 0.7489,
+        "y": -0.5893
+      },
+      {
+        "id": "B::IT6261004875715541434579052",
+        "node_type": "beneficiary",
+        "raw_id": "IT6261004875715541434579052",
+        "is_target_sender": false,
+        "is_target_beneficiary": false,
+        "x": -0.0831,
+        "y": -1.0
+      },
+      {
+        "id": "B::IT7747192494545310083709223",
+        "node_type": "beneficiary",
+        "raw_id": "IT7747192494545310083709223",
+        "is_target_sender": false,
+        "is_target_beneficiary": false,
+        "x": 0.6275,
+        "y": 0.6327
+      },
+      {
+        "id": "B::GB71084674072480187999",
+        "node_type": "beneficiary",
+        "raw_id": "GB71084674072480187999",
+        "is_target_sender": false,
+        "is_target_beneficiary": true,
+        "x": -0.9287,
+        "y": -0.0671
+      }
+    ],
+    "edges": [
+      {
+        "source": "S::ACC_007712",
+        "target": "B::GB71084674072480187999",
+        "tx_count": 1,
+        "total_amount": 50.0,
+        "avg_amount": 50.0,
+        "is_current_edge": true
+      },
+      {
+        "source": "S::ACC_007712",
+        "target": "B::IT1202730069657560074339844",
+        "tx_count": 1,
+        "total_amount": 291.62,
+        "avg_amount": 291.62,
+        "is_current_edge": false
+      },
+      {
+        "source": "S::ACC_007712",
+        "target": "B::IT1377041700314193700986840",
+        "tx_count": 1,
+        "total_amount": 205.73,
+        "avg_amount": 205.73,
+        "is_current_edge": false
+      },
+      {
+        "source": "S::ACC_007712",
+        "target": "B::IT2237257569711397332235032",
+        "tx_count": 13,
+        "total_amount": 3505.76,
+        "avg_amount": 269.67,
+        "is_current_edge": false
+      },
+      {
+        "source": "S::ACC_007712",
+        "target": "B::IT3435880670224307594076533",
+        "tx_count": 1,
+        "total_amount": 76.12,
+        "avg_amount": 76.12,
+        "is_current_edge": false
+      },
+      {
+        "source": "S::ACC_007712",
+        "target": "B::IT3471894206242453044640353",
+        "tx_count": 15,
+        "total_amount": 6201.79,
+        "avg_amount": 413.45,
+        "is_current_edge": false
+      },
+      {
+        "source": "S::ACC_007712",
+        "target": "B::IT4465144538000529940954917",
+        "tx_count": 1,
+        "total_amount": 831.53,
+        "avg_amount": 831.53,
+        "is_current_edge": false
+      },
+      {
+        "source": "S::ACC_007712",
+        "target": "B::IT4852655856072024040377247",
+        "tx_count": 1,
+        "total_amount": 196.67,
+        "avg_amount": 196.67,
+        "is_current_edge": false
+      },
+      {
+        "source": "S::ACC_007712",
+        "target": "B::IT5320957434253745555143857",
+        "tx_count": 1,
+        "total_amount": 623.04,
+        "avg_amount": 623.04,
+        "is_current_edge": false
+      },
+      {
+        "source": "S::ACC_007712",
+        "target": "B::IT6261004875715541434579052",
+        "tx_count": 1,
+        "total_amount": 644.91,
+        "avg_amount": 644.91,
+        "is_current_edge": false
+      },
+      {
+        "source": "S::ACC_007712",
+        "target": "B::IT7069430908461277086632773",
+        "tx_count": 15,
+        "total_amount": 4820.7,
+        "avg_amount": 321.38,
+        "is_current_edge": false
+      },
+      {
+        "source": "S::ACC_007712",
+        "target": "B::IT7747192494545310083709223",
+        "tx_count": 1,
+        "total_amount": 62.71,
+        "avg_amount": 62.71,
+        "is_current_edge": false
+      },
+      {
+        "source": "S::ACC_007712",
+        "target": "B::IT8140771958587523871044273",
+        "tx_count": 21,
+        "total_amount": 5897.05,
+        "avg_amount": 280.81,
+        "is_current_edge": false
+      }
+    ]
+  },
+  {
+    "transaction_id": "FRD_0003754",
+    "reference_timestamp": "2024-08-31T18:52:00",
+    "hops": 2,
+    "node_count": 22,
+    "edge_count": 21,
+    "disclaimer": "Connected components represent observed historical transfer relationships only and do not imply that all connected accounts form fraudulent networks.",
+    "nodes": [
+      {
+        "id": "B::SE7234905830080696451978",
+        "node_type": "beneficiary",
+        "raw_id": "SE7234905830080696451978",
+        "is_target_sender": false,
+        "is_target_beneficiary": false,
+        "x": 0.191,
+        "y": 0.989
+      },
+      {
+        "id": "B::SE3799799546498454788916",
+        "node_type": "beneficiary",
+        "raw_id": "SE3799799546498454788916",
+        "is_target_sender": false,
+        "is_target_beneficiary": false,
+        "x": 0.9925,
+        "y": 0.0637
+      },
+      {
+        "id": "B::SE6016236731723778341328",
+        "node_type": "beneficiary",
+        "raw_id": "SE6016236731723778341328",
+        "is_target_sender": false,
+        "is_target_beneficiary": false,
+        "x": -0.5902,
+        "y": -0.8283
+      },
+      {
+        "id": "B::SE1224194677760576045658",
+        "node_type": "beneficiary",
+        "raw_id": "SE1224194677760576045658",
+        "is_target_sender": false,
+        "is_target_beneficiary": false,
+        "x": -0.4981,
+        "y": 0.4246
+      },
+      {
+        "id": "B::SE3187861295989688479182",
+        "node_type": "beneficiary",
+        "raw_id": "SE3187861295989688479182",
+        "is_target_sender": false,
+        "is_target_beneficiary": false,
+        "x": 0.5235,
+        "y": 0.3745
+      },
+      {
+        "id": "B::BG56948933363996014471",
+        "node_type": "beneficiary",
+        "raw_id": "BG56948933363996014471",
+        "is_target_sender": false,
+        "is_target_beneficiary": true,
+        "x": -0.6384,
+        "y": 0.7802
+      },
+      {
+        "id": "B::SE7016131472015523765120",
+        "node_type": "beneficiary",
+        "raw_id": "SE7016131472015523765120",
+        "is_target_sender": false,
+        "is_target_beneficiary": false,
+        "x": 0.9084,
+        "y": -0.4424
+      },
+      {
+        "id": "B::SE9909605023461271543778",
+        "node_type": "beneficiary",
+        "raw_id": "SE9909605023461271543778",
+        "is_target_sender": false,
+        "is_target_beneficiary": false,
+        "x": -0.3064,
+        "y": -0.5651
+      },
+      {
+        "id": "B::SE5714389307026714648990",
+        "node_type": "beneficiary",
+        "raw_id": "SE5714389307026714648990",
+        "is_target_sender": false,
+        "is_target_beneficiary": false,
+        "x": 0.0278,
+        "y": 0.636
+      },
+      {
+        "id": "B::SE8317556614341177777858",
+        "node_type": "beneficiary",
+        "raw_id": "SE8317556614341177777858",
+        "is_target_sender": false,
+        "is_target_beneficiary": false,
+        "x": 0.2389,
+        "y": -0.579
+      },
+      {
+        "id": "B::SE9329697317800299675096",
+        "node_type": "beneficiary",
+        "raw_id": "SE9329697317800299675096",
+        "is_target_sender": false,
+        "is_target_beneficiary": false,
+        "x": 0.6343,
+        "y": -0.7348
+      },
+      {
+        "id": "B::SE7211529666549743731837",
+        "node_type": "beneficiary",
+        "raw_id": "SE7211529666549743731837",
+        "is_target_sender": false,
+        "is_target_beneficiary": false,
+        "x": -0.7623,
+        "y": -0.4813
+      },
+      {
+        "id": "B::SE4375452673381131136188",
+        "node_type": "beneficiary",
+        "raw_id": "SE4375452673381131136188",
+        "is_target_sender": false,
+        "is_target_beneficiary": false,
+        "x": 0.5675,
+        "y": 0.8072
+      },
+      {
+        "id": "B::SE6979853394514750264242",
+        "node_type": "beneficiary",
+        "raw_id": "SE6979853394514750264242",
+        "is_target_sender": false,
+        "is_target_beneficiary": false,
+        "x": -0.7706,
+        "y": 0.0487
+      },
+      {
+        "id": "B::NL4467692925685447",
+        "node_type": "beneficiary",
+        "raw_id": "NL4467692925685447",
+        "is_target_sender": false,
+        "is_target_beneficiary": false,
+        "x": 0.2651,
+        "y": -0.9692
+      },
+      {
+        "id": "S::ACC_003410",
+        "node_type": "sender",
+        "raw_id": "ACC_003410",
+        "is_target_sender": true,
+        "is_target_beneficiary": false,
+        "x": 0.0,
+        "y": -0.0059
+      },
+      {
+        "id": "B::SE4256859737078478353739",
+        "node_type": "beneficiary",
+        "raw_id": "SE4256859737078478353739",
+        "is_target_sender": false,
+        "is_target_beneficiary": false,
+        "x": -0.2594,
+        "y": 0.9525
+      },
+      {
+        "id": "B::SE3266689841435395100131",
+        "node_type": "beneficiary",
+        "raw_id": "SE3266689841435395100131",
+        "is_target_sender": false,
+        "is_target_beneficiary": false,
+        "x": 0.8853,
+        "y": 0.4752
+      },
+      {
+        "id": "B::SE1860460759260789266843",
+        "node_type": "beneficiary",
+        "raw_id": "SE1860460759260789266843",
+        "is_target_sender": false,
+        "is_target_beneficiary": false,
+        "x": -0.1532,
+        "y": -0.9744
+      },
+      {
+        "id": "B::SE6451364591693806833682",
+        "node_type": "beneficiary",
+        "raw_id": "SE6451364591693806833682",
+        "is_target_sender": false,
+        "is_target_beneficiary": false,
+        "x": 0.6785,
+        "y": -0.1621
+      },
+      {
+        "id": "B::SE7541288318723138194013",
+        "node_type": "beneficiary",
+        "raw_id": "SE7541288318723138194013",
+        "is_target_sender": false,
+        "is_target_beneficiary": false,
+        "x": -1.0,
+        "y": -0.2093
+      },
+      {
+        "id": "B::SE2255845098840870678502",
+        "node_type": "beneficiary",
+        "raw_id": "SE2255845098840870678502",
+        "is_target_sender": false,
+        "is_target_beneficiary": false,
+        "x": -0.9342,
+        "y": 0.4001
+      }
+    ],
+    "edges": [
+      {
+        "source": "S::ACC_003410",
+        "target": "B::BG56948933363996014471",
+        "tx_count": 2,
+        "total_amount": 231.9,
+        "avg_amount": 115.95,
+        "is_current_edge": true
+      },
+      {
+        "source": "S::ACC_003410",
+        "target": "B::NL4467692925685447",
+        "tx_count": 8,
+        "total_amount": 6532.78,
+        "avg_amount": 816.6,
+        "is_current_edge": false
+      },
+      {
+        "source": "S::ACC_003410",
+        "target": "B::SE1224194677760576045658",
+        "tx_count": 1,
+        "total_amount": 326.92,
+        "avg_amount": 326.92,
+        "is_current_edge": false
+      },
+      {
+        "source": "S::ACC_003410",
+        "target": "B::SE1860460759260789266843",
+        "tx_count": 13,
+        "total_amount": 8564.06,
+        "avg_amount": 658.77,
+        "is_current_edge": false
+      },
+      {
+        "source": "S::ACC_003410",
+        "target": "B::SE2255845098840870678502",
+        "tx_count": 14,
+        "total_amount": 6981.24,
+        "avg_amount": 498.66,
+        "is_current_edge": false
+      },
+      {
+        "source": "S::ACC_003410",
+        "target": "B::SE3187861295989688479182",
+        "tx_count": 1,
+        "total_amount": 52.01,
+        "avg_amount": 52.01,
+        "is_current_edge": false
+      },
+      {
+        "source": "S::ACC_003410",
+        "target": "B::SE3266689841435395100131",
+        "tx_count": 1,
+        "total_amount": 55.47,
+        "avg_amount": 55.47,
+        "is_current_edge": false
+      },
+      {
+        "source": "S::ACC_003410",
+        "target": "B::SE3799799546498454788916",
+        "tx_count": 6,
+        "total_amount": 1844.69,
+        "avg_amount": 307.45,
+        "is_current_edge": false
+      },
+      {
+        "source": "S::ACC_003410",
+        "target": "B::SE4256859737078478353739",
+        "tx_count": 15,
+        "total_amount": 5470.44,
+        "avg_amount": 364.7,
+        "is_current_edge": false
+      },
+      {
+        "source": "S::ACC_003410",
+        "target": "B::SE4375452673381131136188",
+        "tx_count": 1,
+        "total_amount": 48.01,
+        "avg_amount": 48.01,
+        "is_current_edge": false
+      },
+      {
+        "source": "S::ACC_003410",
+        "target": "B::SE5714389307026714648990",
+        "tx_count": 6,
+        "total_amount": 3275.01,
+        "avg_amount": 545.84,
+        "is_current_edge": false
+      },
+      {
+        "source": "S::ACC_003410",
+        "target": "B::SE6016236731723778341328",
+        "tx_count": 1,
+        "total_amount": 914.48,
+        "avg_amount": 914.48,
+        "is_current_edge": false
+      },
+      {
+        "source": "S::ACC_003410",
+        "target": "B::SE6451364591693806833682",
+        "tx_count": 1,
+        "total_amount": 1010.31,
+        "avg_amount": 1010.31,
+        "is_current_edge": false
+      },
+      {
+        "source": "S::ACC_003410",
+        "target": "B::SE6979853394514750264242",
+        "tx_count": 5,
+        "total_amount": 5124.46,
+        "avg_amount": 1024.89,
+        "is_current_edge": false
+      },
+      {
+        "source": "S::ACC_003410",
+        "target": "B::SE7016131472015523765120",
+        "tx_count": 8,
+        "total_amount": 2815.24,
+        "avg_amount": 351.9,
+        "is_current_edge": false
+      },
+      {
+        "source": "S::ACC_003410",
+        "target": "B::SE7211529666549743731837",
+        "tx_count": 1,
+        "total_amount": 40.72,
+        "avg_amount": 40.72,
+        "is_current_edge": false
+      },
+      {
+        "source": "S::ACC_003410",
+        "target": "B::SE7234905830080696451978",
+        "tx_count": 11,
+        "total_amount": 4329.37,
+        "avg_amount": 393.58,
+        "is_current_edge": false
+      },
+      {
+        "source": "S::ACC_003410",
+        "target": "B::SE7541288318723138194013",
+        "tx_count": 1,
+        "total_amount": 277.21,
+        "avg_amount": 277.21,
+        "is_current_edge": false
+      },
+      {
+        "source": "S::ACC_003410",
+        "target": "B::SE8317556614341177777858",
+        "tx_count": 1,
+        "total_amount": 300.53,
+        "avg_amount": 300.53,
+        "is_current_edge": false
+      },
+      {
+        "source": "S::ACC_003410",
+        "target": "B::SE9329697317800299675096",
+        "tx_count": 1,
+        "total_amount": 2311.7,
+        "avg_amount": 2311.7,
+        "is_current_edge": false
+      },
+      {
+        "source": "S::ACC_003410",
+        "target": "B::SE9909605023461271543778",
+        "tx_count": 1,
+        "total_amount": 42.35,
+        "avg_amount": 42.35,
+        "is_current_edge": false
+      }
+    ]
+  }
+]

@@ -1,0 +1,273 @@
+{
+  "evaluated_sample_size": 1000,
+  "disclaimer": "SHAP explanations quantify model feature associations for decision support, not causal proof of fraudulent intent.",
+  "global_shap_importance": [
+    {
+      "feature": "cat__remittance_category_transfer",
+      "base_feature": "remittance_category_transfer",
+      "mean_abs_shap": 1.130684
+    },
+    {
+      "feature": "num__bene_time_since_first_sec",
+      "base_feature": "bene_time_since_first_sec",
+      "mean_abs_shap": 0.648171
+    },
+    {
+      "feature": "num__amount_to_bene_mean_ratio",
+      "base_feature": "amount_to_bene_mean_ratio",
+      "mean_abs_shap": 0.612854
+    },
+    {
+      "feature": "num__bene_time_since_last_sec",
+      "base_feature": "bene_time_since_last_sec",
+      "mean_abs_shap": 0.49959
+    },
+    {
+      "feature": "num__amount",
+      "base_feature": "amount",
+      "mean_abs_shap": 0.412386
+    },
+    {
+      "feature": "num__acct_hist_crossborder_ratio",
+      "base_feature": "acct_hist_crossborder_ratio",
+      "mean_abs_shap": 0.178896
+    },
+    {
+      "feature": "num__acct_hist_amount_mean",
+      "base_feature": "acct_hist_amount_mean",
+      "mean_abs_shap": 0.108133
+    },
+    {
+      "feature": "num__log_amount",
+      "base_feature": "log_amount",
+      "mean_abs_shap": 0.09173
+    },
+    {
+      "feature": "num__calc_is_new_beneficiary",
+      "base_feature": "calc_is_new_beneficiary",
+      "mean_abs_shap": 0.081637
+    },
+    {
+      "feature": "num__bene_prev_payments_from_acct",
+      "base_feature": "bene_prev_payments_from_acct",
+      "mean_abs_shap": 0.064224
+    },
+    {
+      "feature": "num__bene_hist_avg_amount_from_acct",
+      "base_feature": "bene_hist_avg_amount_from_acct",
+      "mean_abs_shap": 0.055029
+    },
+    {
+      "feature": "num__acct_hist_interval_mean_sec",
+      "base_feature": "acct_hist_interval_mean_sec",
+      "mean_abs_shap": 0.047142
+    },
+    {
+      "feature": "num__acct_hist_amount_std",
+      "base_feature": "acct_hist_amount_std",
+      "mean_abs_shap": 0.04526
+    },
+    {
+      "feature": "num__acct_hist_amount_median",
+      "base_feature": "acct_hist_amount_median",
+      "mean_abs_shap": 0.031873
+    },
+    {
+      "feature": "cat__remittance_category_grocery",
+      "base_feature": "remittance_category_grocery",
+      "mean_abs_shap": 0.030756
+    },
+    {
+      "feature": "num__bene_hist_total_amount_from_acct",
+      "base_feature": "bene_hist_total_amount_from_acct",
+      "mean_abs_shap": 0.024654
+    },
+    {
+      "feature": "cat__remittance_category_shopping",
+      "base_feature": "remittance_category_shopping",
+      "mean_abs_shap": 0.020825
+    },
+    {
+      "feature": "num__anomaly_score",
+      "base_feature": "anomaly_score",
+      "mean_abs_shap": 0.013859
+    },
+    {
+      "feature": "num__calc_hour_of_day",
+      "base_feature": "calc_hour_of_day",
+      "mean_abs_shap": 0.008292
+    },
+    {
+      "feature": "cat__remittance_category_utility",
+      "base_feature": "remittance_category_utility",
+      "mean_abs_shap": 0.006816
+    },
+    {
+      "feature": "num__acct_amount_sum_7d",
+      "base_feature": "acct_amount_sum_7d",
+      "mean_abs_shap": 0.006303
+    },
+    {
+      "feature": "num__amount_to_acct_mean_ratio",
+      "base_feature": "amount_to_acct_mean_ratio",
+      "mean_abs_shap": 0.00531
+    },
+    {
+      "feature": "cat__persona_business",
+      "base_feature": "persona_business",
+      "mean_abs_shap": 0.004837
+    },
+    {
+      "feature": "num__calc_time_since_last_txn",
+      "base_feature": "calc_time_since_last_txn",
+      "mean_abs_shap": 0.003176
+    },
+    {
+      "feature": "num__amount_to_acct_median_ratio",
+      "base_feature": "amount_to_acct_median_ratio",
+      "mean_abs_shap": 0.003006
+    }
+  ],
+  "top_risk_explanations": [
+    {
+      "transaction_id": "FRD_0005750",
+      "account_id": "ACC_000196",
+      "amount": 637.71,
+      "predicted_probability": 0.970823,
+      "actual_is_fraud": 1,
+      "fraud_type": "romance",
+      "explanations": [
+        "Payment purpose category 'transfer' (increases risk, SHAP=+1.971)",
+        "Feature 'amount_to_bene_mean_ratio' (increases risk, SHAP=+0.921)",
+        "Feature 'bene_time_since_first_sec' (increases risk, SHAP=+0.650)",
+        "Elevated transfer amount in EUR (reduces risk, SHAP=-0.288)"
+      ]
+    },
+    {
+      "transaction_id": "FRD_0004853",
+      "account_id": "ACC_002298",
+      "amount": 947.18,
+      "predicted_probability": 0.970823,
+      "actual_is_fraud": 1,
+      "fraud_type": "romance",
+      "explanations": [
+        "Payment purpose category 'transfer' (increases risk, SHAP=+1.971)",
+        "Feature 'amount_to_bene_mean_ratio' (increases risk, SHAP=+0.922)",
+        "Feature 'bene_time_since_first_sec' (increases risk, SHAP=+0.651)",
+        "Elevated transfer amount in EUR (reduces risk, SHAP=-0.287)"
+      ]
+    },
+    {
+      "transaction_id": "FRD_0005781",
+      "account_id": "ACC_000764",
+      "amount": 107.73,
+      "predicted_probability": 0.970823,
+      "actual_is_fraud": 1,
+      "fraud_type": "romance",
+      "explanations": [
+        "Payment purpose category 'transfer' (increases risk, SHAP=+1.970)",
+        "Feature 'amount_to_bene_mean_ratio' (increases risk, SHAP=+0.931)",
+        "Feature 'bene_time_since_first_sec' (increases risk, SHAP=+0.671)",
+        "Elevated transfer amount in EUR (reduces risk, SHAP=-0.295)"
+      ]
+    },
+    {
+      "transaction_id": "FRD_0003712",
+      "account_id": "ACC_001917",
+      "amount": 762.25,
+      "predicted_probability": 0.970823,
+      "actual_is_fraud": 1,
+      "fraud_type": "romance",
+      "explanations": [
+        "Payment purpose category 'transfer' (increases risk, SHAP=+1.967)",
+        "Feature 'amount_to_bene_mean_ratio' (increases risk, SHAP=+0.929)",
+        "Feature 'bene_time_since_first_sec' (increases risk, SHAP=+0.684)",
+        "Elevated transfer amount in EUR (reduces risk, SHAP=-0.275)"
+      ]
+    },
+    {
+      "transaction_id": "FRD_0004024",
+      "account_id": "ACC_008664",
+      "amount": 101.95,
+      "predicted_probability": 0.967048,
+      "actual_is_fraud": 1,
+      "fraud_type": "romance",
+      "explanations": [
+        "Payment purpose category 'transfer' (increases risk, SHAP=+1.970)",
+        "Feature 'amount_to_bene_mean_ratio' (increases risk, SHAP=+0.930)",
+        "Feature 'bene_time_since_first_sec' (increases risk, SHAP=+0.656)",
+        "Elevated transfer amount in EUR (reduces risk, SHAP=-0.330)"
+      ]
+    },
+    {
+      "transaction_id": "FRD_0006332",
+      "account_id": "ACC_005869",
+      "amount": 551.65,
+      "predicted_probability": 0.964963,
+      "actual_is_fraud": 1,
+      "fraud_type": "romance",
+      "explanations": [
+        "Payment purpose category 'transfer' (increases risk, SHAP=+1.941)",
+        "Feature 'amount_to_bene_mean_ratio' (increases risk, SHAP=+0.926)",
+        "Feature 'bene_time_since_first_sec' (increases risk, SHAP=+0.629)",
+        "Elevated transfer amount in EUR (reduces risk, SHAP=-0.298)"
+      ]
+    },
+    {
+      "transaction_id": "FRD_0006316",
+      "account_id": "ACC_001674",
+      "amount": 300.22,
+      "predicted_probability": 0.964963,
+      "actual_is_fraud": 1,
+      "fraud_type": "romance",
+      "explanations": [
+        "Payment purpose category 'transfer' (increases risk, SHAP=+1.932)",
+        "Feature 'amount_to_bene_mean_ratio' (increases risk, SHAP=+0.926)",
+        "Feature 'bene_time_since_first_sec' (increases risk, SHAP=+0.664)",
+        "Elevated transfer amount in EUR (reduces risk, SHAP=-0.273)"
+      ]
+    },
+    {
+      "transaction_id": "TXN_01382221",
+      "account_id": "ACC_007515",
+      "amount": 53.51,
+      "predicted_probability": 0.933262,
+      "actual_is_fraud": 0,
+      "fraud_type": "none",
+      "explanations": [
+        "Payment purpose category 'transfer' (increases risk, SHAP=+1.910)",
+        "Elevated transfer amount in EUR (increases risk, SHAP=+0.650)",
+        "Feature 'bene_time_since_first_sec' (reduces risk, SHAP=-0.280)",
+        "Elevated transfer amount scale (increases risk, SHAP=+0.156)"
+      ]
+    },
+    {
+      "transaction_id": "TXN_00640017",
+      "account_id": "ACC_003494",
+      "amount": 232.06,
+      "predicted_probability": 0.132983,
+      "actual_is_fraud": 0,
+      "fraud_type": "none",
+      "explanations": [
+        "Payment purpose category 'transfer' (increases risk, SHAP=+1.403)",
+        "Elevated transfer amount in EUR (reduces risk, SHAP=-1.334)",
+        "Feature 'bene_time_since_first_sec' (reduces risk, SHAP=-1.022)",
+        "Feature 'amount_to_bene_mean_ratio' (reduces risk, SHAP=-0.667)"
+      ]
+    },
+    {
+      "transaction_id": "TXN_01533248",
+      "account_id": "ACC_008335",
+      "amount": 119.21,
+      "predicted_probability": 0.113127,
+      "actual_is_fraud": 0,
+      "fraud_type": "none",
+      "explanations": [
+        "Elevated transfer amount in EUR (reduces risk, SHAP=-1.414)",
+        "Payment purpose category 'transfer' (increases risk, SHAP=+1.396)",
+        "Feature 'bene_time_since_first_sec' (reduces risk, SHAP=-0.960)",
+        "Feature 'amount_to_bene_mean_ratio' (reduces risk, SHAP=-0.673)"
+      ]
+    }
+  ]
+}

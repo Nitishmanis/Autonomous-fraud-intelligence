@@ -1,0 +1,348 @@
+{
+  "dataset_provenance": {
+    "repo_id": "EpiphanyTech/SynSEPA",
+    "revision": "bf1496693743159874b53e051c657b3e5dd20393",
+    "license": "CC-BY-4.0",
+    "source_url": "https://huggingface.co/datasets/EpiphanyTech/SynSEPA",
+    "downloaded_at_utc": "2026-12-09T06:18:47.206101+00:00",
+    "files": [
+      {
+        "filename": "data/accounts.csv",
+        "local_path": "C:\\Users\\NITISH MANI\\Music\\AGENTIC AI\\data\\raw\\data\\accounts.csv",
+        "role": "accounts",
+        "size_bytes": 4077207,
+        "sha256": "b646082086f2a10f7371e87e8c94215d88bc180318b1999691c6454e1bbbca0d"
+      },
+      {
+        "filename": "data/synsep_full_dataset.csv",
+        "local_path": "C:\\Users\\NITISH MANI\\Music\\AGENTIC AI\\data\\raw\\data\\synsep_full_dataset.csv",
+        "role": "transactions",
+        "size_bytes": 312511786,
+        "sha256": "ebf1a76e105ec869da276708fef916cc50080c7f956be191ba782dfd93cd5ff5"
+      }
+    ]
+  },
+  "transaction_schema_validation": {
+    "row_count": 250353,
+    "column_count": 18,
+    "missing_expected_columns": [],
+    "extra_columns": [],
+    "dtypes": {
+      "transaction_id": "str",
+      "account_id": "str",
+      "persona": "str",
+      "timestamp": "datetime64[us]",
+      "sender_iban": "str",
+      "beneficiary_iban": "str",
+      "beneficiary_country": "str",
+      "country_type": "str",
+      "amount": "float64",
+      "remittance_category": "str",
+      "remittance_text": "str",
+      "hour_of_day": "int16",
+      "day_of_week": "int16",
+      "is_weekend": "int16",
+      "time_since_last_txn": "float64",
+      "is_new_beneficiary": "int16",
+      "is_fraud": "int8",
+      "fraud_type": "str"
+    },
+    "missing_values": {
+      "time_since_last_txn": 1360
+    },
+    "duplicate_rows": 0,
+    "duplicate_transaction_ids": 0,
+    "invalid_timestamps": 0,
+    "valid_binary_target": true,
+    "negative_amounts": 0,
+    "schema_valid": true
+  },
+  "account_metadata_validation": {
+    "present": true,
+    "account_count": 1360,
+    "columns": [
+      "account_id",
+      "persona",
+      "description",
+      "home_country",
+      "sender_iban",
+      "txn_per_month_min",
+      "txn_per_month_max",
+      "typical_amount",
+      "foreign_txn_prob",
+      "weekend_factor",
+      "fraud_target_types",
+      "known_beneficiaries",
+      "known_beneficiary_count"
+    ],
+    "missing_core_columns": [],
+    "duplicate_account_ids": 0,
+    "missing_values": {},
+    "transaction_unique_accounts": 1360,
+    "orphan_transaction_accounts": 0,
+    "generation_rule_columns_detected": [
+      "txn_per_month_min",
+      "txn_per_month_max",
+      "typical_amount",
+      "foreign_txn_prob"
+    ],
+    "persona_distribution": {
+      "employee": 687,
+      "student": 268,
+      "retiree": 207,
+      "business": 198
+    }
+  },
+  "eda_summary": {
+    "total_transactions": 250353,
+    "fraud_count": 965,
+    "legitimate_count": 249388,
+    "fraud_prevalence": 0.003855,
+    "observation_start": "2024-01-01T08:00:19",
+    "observation_end": "2024-12-31T23:47:01",
+    "amount_summary": {
+      "min": 10.04,
+      "median": 347.45,
+      "mean": 3225.3,
+      "p95": 15084.799999999997,
+      "max": 51813.63
+    },
+    "fraud_subtype_distribution": {
+      "none": 249388,
+      "romance": 576,
+      "impersonation": 198,
+      "invoice": 123,
+      "ceo": 68
+    },
+    "persona_summary": {
+      "business": {
+        "transactions": 71747,
+        "fraud_count": 191,
+        "fraud_rate": 0.002662,
+        "mean_amount": 10191.77
+      },
+      "employee": {
+        "transactions": 95326,
+        "fraud_count": 463,
+        "fraud_rate": 0.004857,
+        "mean_amount": 619.67
+      },
+      "retiree": {
+        "transactions": 18957,
+        "fraud_count": 169,
+        "fraud_rate": 0.008915,
+        "mean_amount": 424.33
+      },
+      "student": {
+        "transactions": 64323,
+        "fraud_count": 142,
+        "fraud_rate": 0.002208,
+        "mean_amount": 141.8
+      }
+    },
+    "monthly_distribution": [
+      {
+        "month": "2024-01",
+        "transactions": 20747,
+        "fraud_count": 25,
+        "fraud_rate": 0.001205,
+        "fraud_subtypes": {
+          "romance": 25
+        }
+      },
+      {
+        "month": "2024-02",
+        "transactions": 20736,
+        "fraud_count": 36,
+        "fraud_rate": 0.001736,
+        "fraud_subtypes": {
+          "romance": 36
+        }
+      },
+      {
+        "month": "2024-03",
+        "transactions": 20911,
+        "fraud_count": 61,
+        "fraud_rate": 0.002917,
+        "fraud_subtypes": {
+          "romance": 61
+        }
+      },
+      {
+        "month": "2024-04",
+        "transactions": 20974,
+        "fraud_count": 62,
+        "fraud_rate": 0.002956,
+        "fraud_subtypes": {
+          "romance": 62
+        }
+      },
+      {
+        "month": "2024-05",
+        "transactions": 20997,
+        "fraud_count": 47,
+        "fraud_rate": 0.002238,
+        "fraud_subtypes": {
+          "romance": 47
+        }
+      },
+      {
+        "month": "2024-06",
+        "transactions": 20683,
+        "fraud_count": 66,
+        "fraud_rate": 0.003191,
+        "fraud_subtypes": {
+          "romance": 66
+        }
+      },
+      {
+        "month": "2024-07",
+        "transactions": 20666,
+        "fraud_count": 89,
+        "fraud_rate": 0.004307,
+        "fraud_subtypes": {
+          "romance": 89
+        }
+      },
+      {
+        "month": "2024-08",
+        "transactions": 20969,
+        "fraud_count": 69,
+        "fraud_rate": 0.003291,
+        "fraud_subtypes": {
+          "romance": 69
+        }
+      },
+      {
+        "month": "2024-09",
+        "transactions": 20890,
+        "fraud_count": 67,
+        "fraud_rate": 0.003207,
+        "fraud_subtypes": {
+          "romance": 67
+        }
+      },
+      {
+        "month": "2024-10",
+        "transactions": 20869,
+        "fraud_count": 44,
+        "fraud_rate": 0.002108,
+        "fraud_subtypes": {
+          "romance": 44
+        }
+      },
+      {
+        "month": "2024-11",
+        "transactions": 20699,
+        "fraud_count": 10,
+        "fraud_rate": 0.000483,
+        "fraud_subtypes": {
+          "romance": 10
+        }
+      },
+      {
+        "month": "2024-12",
+        "transactions": 21212,
+        "fraud_count": 389,
+        "fraud_rate": 0.018339,
+        "fraud_subtypes": {
+          "impersonation": 198,
+          "invoice": 123,
+          "ceo": 68
+        }
+      }
+    ]
+  },
+  "leakage_and_shortcut_audit": {
+    "audit_sample_size": 100000,
+    "forbidden_direct_columns": [
+      "is_fraud",
+      "fraud_type",
+      "transaction_id",
+      "account_id",
+      "sender_iban",
+      "beneficiary_iban",
+      "timestamp"
+    ],
+    "forbidden_account_generation_columns": [
+      "txn_per_month_min",
+      "txn_per_month_max",
+      "typical_amount",
+      "foreign_txn_prob"
+    ],
+    "shortcut_prone_columns_excluded_by_default": [
+      "remittance_text",
+      "beneficiary_country",
+      "country_type"
+    ],
+    "univariate_signals": {
+      "amount": {
+        "kind": "numeric",
+        "nunique": 66404,
+        "univariate_auc": 0.612,
+        "risk_note": "standard_numeric"
+      },
+      "hour_of_day": {
+        "kind": "numeric",
+        "nunique": 23,
+        "univariate_auc": 0.5379,
+        "risk_note": "standard_numeric"
+      },
+      "day_of_week": {
+        "kind": "numeric",
+        "nunique": 7,
+        "univariate_auc": 0.5126,
+        "risk_note": "standard_numeric"
+      },
+      "is_weekend": {
+        "kind": "numeric",
+        "nunique": 2,
+        "univariate_auc": 0.5195,
+        "risk_note": "standard_numeric"
+      },
+      "time_since_last_txn": {
+        "kind": "numeric",
+        "nunique": 79753,
+        "univariate_auc": 0.5036,
+        "risk_note": "supplied_engineered_field_recompute_chronologically"
+      },
+      "is_new_beneficiary": {
+        "kind": "numeric",
+        "nunique": 2,
+        "univariate_auc": 0.9007,
+        "risk_note": "supplied_engineered_field_recompute_chronologically"
+      },
+      "remittance_category": {
+        "kind": "categorical_or_text",
+        "nunique": 9,
+        "in_sample_rate_auc": 0.9135,
+        "risk_note": "standard_categorical"
+      },
+      "remittance_text": {
+        "kind": "categorical_or_text",
+        "nunique": 8205,
+        "in_sample_rate_auc": 1.0,
+        "risk_note": "shortcut_prone_excluded_from_robust_benchmark"
+      },
+      "beneficiary_country": {
+        "kind": "categorical_or_text",
+        "nunique": 18,
+        "in_sample_rate_auc": 0.9151,
+        "risk_note": "shortcut_prone_excluded_from_robust_benchmark"
+      },
+      "country_type": {
+        "kind": "categorical_or_text",
+        "nunique": 3,
+        "in_sample_rate_auc": 0.9358,
+        "risk_note": "shortcut_prone_excluded_from_robust_benchmark"
+      },
+      "persona": {
+        "kind": "categorical_or_text",
+        "nunique": 4,
+        "in_sample_rate_auc": 0.624,
+        "risk_note": "standard_categorical"
+      }
+    },
+    "policy": "Primary robust benchmark excludes raw identifiers, target columns, account-generation rules, remittance_text, direct geographical identifiers (beneficiary_country, country_type), and recomputes historical features strictly from past transactions rather than relying blindly on supplied engineered fields."
+  }
+}

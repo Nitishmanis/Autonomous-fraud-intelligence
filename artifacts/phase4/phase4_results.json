@@ -1,0 +1,339 @@
+{
+  "profile": "lightweight",
+  "model_version": "v1.0_phase4",
+  "model_type": "calibrated_xgb_phase2_behavioural_anomaly",
+  "feature_pipeline_version": "v2.0_behavioural_anomaly",
+  "historical_train_prevalence": 0.002375,
+  "bundle_path": "artifacts\\phase4\\phase4_active_bundle.joblib",
+  "base_model_selection": {
+    "selected_base_model": "phase2_behavioural_anomaly",
+    "selection_policy": "highest_validation_average_precision_then_strict_recall_at_1pct_fpr",
+    "rationale": "Selected Phase 2 (behavioural + anomaly features) because it achieved higher validation PR-AUC than Phase 3 (+graph features); NetworkX chronological graph features are retained for relationship investigation and visualization rather than forced into the classifier.",
+    "candidates": {
+      "phase2_behavioural_anomaly": {
+        "artifact_path": "artifacts\\phase2\\xgboost_phase2_behavioural_anomaly.joblib",
+        "feature_count": 43,
+        "uses_graph_features": false,
+        "average_precision": 0.94831,
+        "strict_recall_at_1pct_fpr": 1.0,
+        "strict_actual_fpr": 0.003327,
+        "raw_brier_score": 0.003255
+      },
+      "phase3_behavioural_anomaly_graph": {
+        "artifact_path": "artifacts\\phase3\\xgboost_phase3_with_graph.joblib",
+        "feature_count": 51,
+        "uses_graph_features": true,
+        "average_precision": 0.93177,
+        "strict_recall_at_1pct_fpr": 0.968354,
+        "strict_actual_fpr": 0.00299,
+        "raw_brier_score": 0.051437
+      }
+    }
+  },
+  "ensemble_selection": {
+    "selected_strategy": "xgb_only",
+    "selected_weights": {
+      "xgboost": 0.85,
+      "isolation_forest": 0.15
+    },
+    "evaluation_protocol": "chronological_forward_chaining",
+    "evaluated_samples": 33308,
+    "candidates": {
+      "xgb_only": {
+        "average_precision": 0.943691,
+        "roc_auc": 0.999654,
+        "brier_score": 0.003431
+      },
+      "initial_weighted": {
+        "average_precision": 0.758437,
+        "roc_auc": 0.998225,
+        "brier_score": 0.011733
+      },
+      "logistic_stacking_oof": {
+        "average_precision": 0.877321,
+        "roc_auc": 0.999383,
+        "brier_score": 0.001408
+      },
+      "optimized_weighted": {
+        "average_precision": 0.943691,
+        "roc_auc": 0.999654,
+        "brier_score": 0.003431
+      }
+    }
+  },
+  "calibration_report": {
+    "method": "isotonic",
+    "evaluation_protocol": "chronological_forward_chaining",
+    "evaluated_samples": 33308,
+    "brier_before": 0.003431,
+    "brier_after_oof": 0.000626,
+    "ece_before": 0.028965,
+    "ece_after_oof": 0.000451,
+    "constant_prevalence_baseline_brier": 0.003769,
+    "constant_prevalence_baseline_ece": 0.000288,
+    "brier_skill_score_vs_prevalence": 0.83382,
+    "improved_brier": true,
+    "improved_ece": true,
+    "reliability_bins": [
+      {
+        "bin_lower": 0.0,
+        "bin_upper": 0.1,
+        "count": 33072,
+        "mean_predicted_prob": 6e-06,
+        "observed_fraud_rate": 0.000121
+      },
+      {
+        "bin_lower": 0.1,
+        "bin_upper": 0.2,
+        "count": 111,
+        "mean_predicted_prob": 0.152462,
+        "observed_fraud_rate": 0.108108
+      },
+      {
+        "bin_lower": 0.2,
+        "bin_upper": 0.3,
+        "count": 10,
+        "mean_predicted_prob": 0.267208,
+        "observed_fraud_rate": 0.2
+      },
+      {
+        "bin_lower": 0.6,
+        "bin_upper": 0.7,
+        "count": 5,
+        "mean_predicted_prob": 0.6609,
+        "observed_fraud_rate": 0.0
+      },
+      {
+        "bin_lower": 0.8,
+        "bin_upper": 0.9,
+        "count": 3,
+        "mean_predicted_prob": 0.875,
+        "observed_fraud_rate": 1.0
+      },
+      {
+        "bin_lower": 0.9,
+        "bin_upper": 1.0,
+        "count": 107,
+        "mean_predicted_prob": 0.99961,
+        "observed_fraud_rate": 0.981308
+      }
+    ]
+  },
+  "chronological_holdout_validation_check": {
+    "fit_samples": 20817,
+    "eval_samples": 20818,
+    "threshold_selected_on_first_half_at_1pct_fpr": 0.15493,
+    "brier_after_out_of_sample": 0.00048,
+    "ece_after_out_of_sample": 0.000258,
+    "out_of_sample_metrics": {
+      "threshold": 0.15493,
+      "transactions_processed": 20818,
+      "positive_labels": 69,
+      "fraud_alerts": 141,
+      "alert_rate": 0.006773,
+      "confusion_matrix": {
+        "tn": 20677,
+        "fp": 72,
+        "fn": 0,
+        "tp": 69
+      },
+      "precision": 0.489362,
+      "recall": 1.0,
+      "f1_score": 0.657143,
+      "false_positive_rate": 0.00347,
+      "false_negative_rate": 0.0,
+      "average_precision": 0.921615,
+      "roc_auc": 0.999744,
+      "brier_score": 0.00048,
+      "banking_operational": {
+        "total_amount_eur": 67535814.95,
+        "fraud_amount_detected_eur": 53652.55,
+        "fraud_amount_missed_eur": 0.0,
+        "genuine_amount_flagged_eur": 4654.36,
+        "alerts_per_10k_txns": 67.73
+      }
+    }
+  },
+  "risk_thresholds": {
+    "low_risk_max": 0.046831,
+    "additional_verification_max": 0.133803,
+    "manual_review_max": 0.334508,
+    "operating_alert_threshold": 0.133803,
+    "validation_1pct_fpr_threshold": 0.133803
+  },
+  "cost_formula_documentation": {
+    "formula": "Total Cost (EUR) = missed_fraud_cost_multiplier * sum(amount_FN) + investigation_cost_eur * (TP + FP) + genuine_disruption_cost_eur * FP",
+    "note": "Assumed research cost parameters (not proprietary bank figures).",
+    "missed_fraud_cost_multiplier": 1.0,
+    "investigation_cost_eur": 15.0,
+    "genuine_disruption_cost_eur": 25.0,
+    "target_fpr_policy": 0.01,
+    "max_review_capacity_per_10k": 120
+  },
+  "validation_metrics": {
+    "threshold": 0.133803,
+    "transactions_processed": 41635,
+    "positive_labels": 158,
+    "fraud_alerts": 154,
+    "alert_rate": 0.003699,
+    "confusion_matrix": {
+      "tn": 41462,
+      "fp": 15,
+      "fn": 19,
+      "tp": 139
+    },
+    "precision": 0.902597,
+    "recall": 0.879747,
+    "f1_score": 0.891026,
+    "false_positive_rate": 0.000362,
+    "false_negative_rate": 0.120253,
+    "average_precision": 0.939994,
+    "roc_auc": 0.99977,
+    "brier_score": 0.000513,
+    "banking_operational": {
+      "total_amount_eur": 133068872.97,
+      "fraud_amount_detected_eur": 77240.67,
+      "fraud_amount_missed_eur": 18647.09,
+      "genuine_amount_flagged_eur": 865.16,
+      "alerts_per_10k_txns": 36.99
+    }
+  },
+  "validation_metrics_at_1pct_fpr": {
+    "threshold": 0.133803,
+    "transactions_processed": 41635,
+    "positive_labels": 158,
+    "fraud_alerts": 296,
+    "alert_rate": 0.007109,
+    "confusion_matrix": {
+      "tn": 41339,
+      "fp": 138,
+      "fn": 0,
+      "tp": 158
+    },
+    "precision": 0.533784,
+    "recall": 1.0,
+    "f1_score": 0.696035,
+    "false_positive_rate": 0.003327,
+    "false_negative_rate": 0.0,
+    "average_precision": 0.939994,
+    "roc_auc": 0.99977,
+    "brier_score": 0.000513,
+    "banking_operational": {
+      "total_amount_eur": 133068872.97,
+      "fraud_amount_detected_eur": 95887.76,
+      "fraud_amount_missed_eur": 0.0,
+      "genuine_amount_flagged_eur": 9886.78,
+      "alerts_per_10k_txns": 71.09
+    }
+  },
+  "validation_per_fraud_type": {
+    "romance": {
+      "count": 158,
+      "detected": 139,
+      "missed": 19,
+      "recall": 0.879747,
+      "detected_eur": 77240.67,
+      "missed_eur": 18647.09
+    }
+  },
+  "validation_cost_report": {
+    "threshold": 0.133803,
+    "missed_fraud_cost_eur": 0.0,
+    "investigation_cost_eur": 4440.0,
+    "genuine_disruption_cost_eur": 3450.0,
+    "total_estimated_operational_cost_eur": 7890.0,
+    "alerts_per_10k": 71.09,
+    "false_positive_rate": 0.003327,
+    "recall": 1.0,
+    "cost_assumptions": {
+      "missed_fraud_cost_multiplier": 1.0,
+      "investigation_cost_eur": 15.0,
+      "genuine_disruption_cost_eur": 25.0,
+      "max_review_capacity_per_10k": 120,
+      "target_fpr": 0.01
+    }
+  },
+  "monitoring_metrics": {
+    "threshold": 0.133803,
+    "transactions_processed": 41759,
+    "positive_labels": 111,
+    "fraud_alerts": 112,
+    "alert_rate": 0.002682,
+    "confusion_matrix": {
+      "tn": 41630,
+      "fp": 18,
+      "fn": 17,
+      "tp": 94
+    },
+    "precision": 0.839286,
+    "recall": 0.846847,
+    "f1_score": 0.843049,
+    "false_positive_rate": 0.000432,
+    "false_negative_rate": 0.153153,
+    "average_precision": 0.898035,
+    "roc_auc": 0.999723,
+    "brier_score": 0.000455,
+    "banking_operational": {
+      "total_amount_eur": 133790685.78,
+      "fraud_amount_detected_eur": 57662.71,
+      "fraud_amount_missed_eur": 11353.99,
+      "genuine_amount_flagged_eur": 1038.3,
+      "alerts_per_10k_txns": 26.82
+    }
+  },
+  "monitoring_metrics_at_1pct_fpr": {
+    "threshold": 0.133803,
+    "transactions_processed": 41759,
+    "positive_labels": 111,
+    "fraud_alerts": 228,
+    "alert_rate": 0.00546,
+    "confusion_matrix": {
+      "tn": 41531,
+      "fp": 117,
+      "fn": 0,
+      "tp": 111
+    },
+    "precision": 0.486842,
+    "recall": 1.0,
+    "f1_score": 0.654867,
+    "false_positive_rate": 0.002809,
+    "false_negative_rate": 0.0,
+    "average_precision": 0.898035,
+    "roc_auc": 0.999723,
+    "brier_score": 0.000455,
+    "banking_operational": {
+      "total_amount_eur": 133790685.78,
+      "fraud_amount_detected_eur": 69016.7,
+      "fraud_amount_missed_eur": 0.0,
+      "genuine_amount_flagged_eur": 8102.32,
+      "alerts_per_10k_txns": 54.6
+    }
+  },
+  "monitoring_per_fraud_type": {
+    "romance": {
+      "count": 111,
+      "detected": 94,
+      "missed": 17,
+      "recall": 0.846847,
+      "detected_eur": 57662.71,
+      "missed_eur": 11353.99
+    }
+  },
+  "monitoring_cost_report": {
+    "threshold": 0.133803,
+    "missed_fraud_cost_eur": 11353.99,
+    "investigation_cost_eur": 1680.0,
+    "genuine_disruption_cost_eur": 450.0,
+    "total_estimated_operational_cost_eur": 13483.99,
+    "alerts_per_10k": 26.82,
+    "false_positive_rate": 0.000432,
+    "recall": 0.846847,
+    "cost_assumptions": {
+      "missed_fraud_cost_multiplier": 1.0,
+      "investigation_cost_eur": 15.0,
+      "genuine_disruption_cost_eur": 25.0,
+      "max_review_capacity_per_10k": 120,
+      "target_fpr": 0.01
+    }
+  }
+}

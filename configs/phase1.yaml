@@ -1,0 +1,63 @@
+# Phase 1 Configuration: Dataset Acquisition, Validation, Splitting & Baselines
+dataset:
+  repo_id: "EpiphanyTech/SynSEPA"
+  license: "CC-BY-4.0"
+  source_url: "https://huggingface.co/datasets/EpiphanyTech/SynSEPA"
+  raw_dir: "data/raw"
+  processed_dir: "data/processed"
+  features_dir: "data/features"
+  experiments_dir: "data/experiments"
+  simulations_dir: "data/simulations"
+  artifacts_dir: "artifacts/phase1"
+
+profiles:
+  lightweight:
+    # Account-based subset preserving full account history & relationship structure
+    target_transactions: 250000
+    min_fraud_count: 400
+    random_seed: 42
+  full:
+    target_transactions: null
+    min_fraud_count: 1000
+    random_seed: 42
+
+splitting:
+  # Default chronological boundaries for 2024 SynSEPA data (verified dynamically against timestamps)
+  train_end: "2024-07-01T00:00:00"
+  val_end: "2024-09-01T00:00:00"
+  monitor_end: "2024-11-01T00:00:00"
+  # Account-group holdout fraction within initial evaluation checks
+  account_holdout_frac: 0.15
+  min_fraud_per_split: 20
+
+features:
+  # Primary robust benchmark excludes raw remittance text and direct geographical identifiers
+  exclude_shortcut_prone: true
+  include_supplied_engineered: false
+  # Optional controlled shortcut-sensitivity ablation mode
+  ablation_variants:
+    - "robust_baseline"
+    - "with_supplied_engineered"
+    - "with_geo_features"
+    - "with_remittance_text_stats"
+
+models:
+  random_seed: 42
+  logistic_regression:
+    C: 1.0
+    max_iter: 1000
+    class_weight: "balanced"
+  xgboost:
+    n_estimators: 300
+    max_depth: 6
+    learning_rate: 0.05
+    subsample: 0.8
+    colsample_bytree: 0.8
+    min_child_weight: 5
+    reg_alpha: 0.1
+    reg_lambda: 1.0
+    eval_metric: "aucpr"
+    n_jobs: -1
+  threshold_selection:
+    target_fpr: 0.01
+    min_precision: 0.05

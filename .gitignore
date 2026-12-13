@@ -1,0 +1,11 @@
+.venv/
+.env
+.pytest_cache/
+**/__pycache__/
+*.pyc
+*.bak_*
+*.pdf
+data/raw/
+data/processed/
+data/features/behavioural_lightweight/
+Dockerfile

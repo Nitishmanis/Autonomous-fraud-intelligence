@@ -1,0 +1,118 @@
+{
+  "feature_pipeline_version": "v1.0_phase1_baseline",
+  "mode": "robust_baseline",
+  "numeric_columns": [
+    "amount",
+    "log_amount",
+    "calc_hour_of_day",
+    "hour_sin",
+    "hour_cos",
+    "calc_day_of_week",
+    "calc_is_weekend",
+    "calc_time_since_last_txn",
+    "missing_prior_txn_flag",
+    "calc_is_new_beneficiary"
+  ],
+  "categorical_columns": [
+    "persona",
+    "remittance_category"
+  ],
+  "registered_specs": {
+    "amount": {
+      "name": "amount",
+      "dtype": "numeric",
+      "category": "transaction",
+      "calculation_method": "Raw initiated transfer amount in EUR.",
+      "available_at_prediction_time": true,
+      "shortcut_risk": "low"
+    },
+    "log_amount": {
+      "name": "log_amount",
+      "dtype": "numeric",
+      "category": "transaction",
+      "calculation_method": "log1p(clip(amount, 0, inf)) computed at initiation.",
+      "available_at_prediction_time": true,
+      "shortcut_risk": "low"
+    },
+    "calc_hour_of_day": {
+      "name": "calc_hour_of_day",
+      "dtype": "numeric",
+      "category": "transaction",
+      "calculation_method": "Hour extracted directly from transaction timestamp (0-23).",
+      "available_at_prediction_time": true,
+      "shortcut_risk": "low"
+    },
+    "hour_sin": {
+      "name": "hour_sin",
+      "dtype": "numeric",
+      "category": "transaction",
+      "calculation_method": "sin(2 * pi * calc_hour_of_day / 24).",
+      "available_at_prediction_time": true,
+      "shortcut_risk": "low"
+    },
+    "hour_cos": {
+      "name": "hour_cos",
+      "dtype": "numeric",
+      "category": "transaction",
+      "calculation_method": "cos(2 * pi * calc_hour_of_day / 24).",
+      "available_at_prediction_time": true,
+      "shortcut_risk": "low"
+    },
+    "calc_day_of_week": {
+      "name": "calc_day_of_week",
+      "dtype": "numeric",
+      "category": "transaction",
+      "calculation_method": "Day of week extracted directly from timestamp (0=Mon..6=Sun).",
+      "available_at_prediction_time": true,
+      "shortcut_risk": "low"
+    },
+    "calc_is_weekend": {
+      "name": "calc_is_weekend",
+      "dtype": "numeric",
+      "category": "transaction",
+      "calculation_method": "1 if calc_day_of_week >= 5 else 0.",
+      "available_at_prediction_time": true,
+      "shortcut_risk": "low"
+    },
+    "calc_time_since_last_txn": {
+      "name": "calc_time_since_last_txn",
+      "dtype": "numeric",
+      "category": "historical_chronological",
+      "calculation_method": "Seconds elapsed since the account's strictly previous transaction.",
+      "available_at_prediction_time": true,
+      "shortcut_risk": "low"
+    },
+    "missing_prior_txn_flag": {
+      "name": "missing_prior_txn_flag",
+      "dtype": "numeric",
+      "category": "cold_start",
+      "calculation_method": "1 if account has no prior observed transaction before current timestamp.",
+      "available_at_prediction_time": true,
+      "shortcut_risk": "low"
+    },
+    "calc_is_new_beneficiary": {
+      "name": "calc_is_new_beneficiary",
+      "dtype": "numeric",
+      "category": "historical_chronological",
+      "calculation_method": "1 if (account_id, beneficiary_iban) has zero strictly prior transfers.",
+      "available_at_prediction_time": true,
+      "shortcut_risk": "low"
+    },
+    "persona": {
+      "name": "persona",
+      "dtype": "categorical",
+      "category": "account_segment",
+      "calculation_method": "Originating account persona category.",
+      "available_at_prediction_time": true,
+      "shortcut_risk": "low"
+    },
+    "remittance_category": {
+      "name": "remittance_category",
+      "dtype": "categorical",
+      "category": "transaction",
+      "calculation_method": "Payment purpose category (subject to shortcut auditing).",
+      "available_at_prediction_time": true,
+      "shortcut_risk": "medium"
+    }
+  }
+}

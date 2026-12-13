@@ -1,0 +1,1891 @@
+{
+  "incident_id": "INC_21d0213871",
+  "diagnostic_report": {
+    "incident_id": "INC_21d0213871",
+    "alert_type": "component_disagreement",
+    "severity": "medium",
+    "baseline_performance": {
+      "reference_split": "validation",
+      "model_version": "v1.0_phase4",
+      "threshold": 0.133803,
+      "transactions": 41635,
+      "fraud_count": 158,
+      "recall": 0.879747,
+      "precision": 0.902597,
+      "false_positive_rate": 0.000362
+    },
+    "current_performance": {
+      "model_version": "v1.0_phase4",
+      "threshold": 0.133803,
+      "transactions": 42009,
+      "mature_transactions": 42009,
+      "pending_transactions": 0,
+      "fraud_count": 361,
+      "recall": 0.756233,
+      "precision": 0.938144,
+      "false_positive_rate": 0.000432
+    },
+    "affected_segments": [
+      "persona:employee",
+      "persona:retiree",
+      "persona:student"
+    ],
+    "relevant_fraud_categories": [
+      "romance"
+    ],
+    "detected_drift": [],
+    "confirmed_findings": [
+      "Overall recall moved from 0.8797 (validation) to 0.7562 (current, delta=-0.1235); current FPR=0.00043 (operational target <= 1.00%, hard cap <= 2.00%).",
+      "False negatives count=88, missed by type={'romance': 88}. Subtype recalls: romance: ref_recall=0.880 -> cur_recall=0.756 (n=361).",
+      "Drifted features: ['none']; drift classification=confirmed_performance_degradation (data/covariate drift is tracked separately from confirmed performance degradation)."
+    ],
+    "suspected_causes": [
+      "Confirmed recall/FPR degradation suggests emerging fraud pattern shifts or decision boundary miscalibration on mature labels.",
+      "Fraudulent new-beneficiary rate shifted from 0.133 to 0.039."
+    ],
+    "evidence_references": [
+      "tool:get_model_metrics",
+      "tool:get_historical_metrics",
+      "tool:calculate_feature_drift",
+      "tool:analyse_fraud_subtypes",
+      "tool:analyse_false_negatives",
+      "tool:check_label_availability"
+    ],
+    "label_availability": {
+      "total": 42009,
+      "mature": 42009,
+      "pending": 0,
+      "simulated": true
+    },
+    "uncertainty": "Suspected causes reflect statistical associations on mature labels; controlled ML experiments and independent validation are required before any candidate promotion.",
+    "research_objective": "Recover confirmed fraud detection degradation on romance (persona:employee, persona:retiree, persona:student) while keeping FPR <= 1.0% (hard ceiling <= 2.0%) and review workload within limits.",
+    "sufficient_evidence": true
+  },
+  "retrieved_evidence": [
+    "01_app_fraud_and_sepa_instant",
+    "02_invoice_fraud_and_bec_typologies",
+    "diag_INC_3a78f16019",
+    "diag_INC_c4e4c9eb07"
+  ],
+  "historical_hypotheses": [
+    {
+      "hypothesis_id": "HYP_INC_21d0213871_IT1_01",
+      "proposed_strategy": "retrain_xgboost_with_recent_mature_labels",
+      "technical_rationale": "Degradation recovery intervention: Retraining XGBoost on historical train plus recent mature adaptation labels tests whether updated decision boundaries improve ranking under recent drift. RAG Evidence: [diag_INC_c4e4c9eb07: diag_INC_c4e4c9eb07] \"Diagnostic Report INC_c4e4c9eb07: Recover fraud recall on romance and persona:retiree, persona:student without breaching FPR <= 2% or review...\"; [diag_INC_f552a9ad1d: diag_INC_f552a9ad1d] \"Diagnostic Report INC_f552a9ad1d: Recover fraud recall on romance and overall without breaching FPR <= 2% or review workload limits. Finding...\"",
+      "supporting_evidence": [
+        "01_app_fraud_and_sepa_instant",
+        "02_invoice_fraud_and_bec_typologies"
+      ],
+      "required_features": [
+        "amount",
+        "log_amount",
+        "acct_txn_count_7d",
+        "amount_to_acct_mean_ratio",
+        "calc_is_new_beneficiary"
+      ],
+      "required_data": "train + recent mature monitoring/adaptation cohort",
+      "affected_component": "xgboost_classifier",
+      "experimental_config": {
+        "operation": "retrain_recent_mature",
+        "train_source": "train_plus_recent_mature",
+        "eval_source": "adaptation_val",
+        "hyperparameters": {
+          "n_estimators": 320,
+          "max_depth": 5,
+          "learning_rate": 0.05
+        },
+        "ensemble_weights": null,
+        "calibration_method": null,
+        "target_fpr": 0.01,
+        "drop_features": [],
+        "required_features": [],
+        "random_seed": 42
+      },
+      "expected_outcome": "Hypothesis: improves recall or lowers cost at FPR <= 1.0% (hard cap <= 2.0%).",
+      "potential_limitations": "May increase variance if recent mature fraud sample size is small.",
+      "resource_requirements": "CPU < 60s, single XGBoost/calibration run",
+      "evaluation_criteria": "Improve recall without breaching max FPR or workload limits"
+    },
+    {
+      "hypothesis_id": "HYP_INC_21d0213871_IT1_02",
+      "proposed_strategy": "increase_class_weight_and_regularization",
+      "technical_rationale": "Degradation recovery intervention: Increasing scale_pos_weight multiplier to 1.8x with stronger L2 regularization elevates sensitivity to minority APP fraud subtypes (romance). RAG Evidence: [diag_INC_c4e4c9eb07: diag_INC_c4e4c9eb07] \"Diagnostic Report INC_c4e4c9eb07: Recover fraud recall on romance and persona:retiree, persona:student without breaching FPR <= 2% or review...\"; [diag_INC_f552a9ad1d: diag_INC_f552a9ad1d] \"Diagnostic Report INC_f552a9ad1d: Recover fraud recall on romance and overall without breaching FPR <= 2% or review workload limits. Finding...\"",
+      "supporting_evidence": [
+        "01_app_fraud_and_sepa_instant",
+        "02_invoice_fraud_and_bec_typologies"
+      ],
+      "required_features": [
+        "amount",
+        "acct_amount_zscore",
+        "bene_prev_payments_from_acct"
+      ],
+      "required_data": "train + recent mature monitoring/adaptation cohort",
+      "affected_component": "xgboost_classifier",
+      "experimental_config": {
+        "operation": "adjust_class_weight",
+        "train_source": "train_plus_recent_mature",
+        "eval_source": "adaptation_val",
+        "hyperparameters": {
+          "n_estimators": 320,
+          "max_depth": 4,
+          "learning_rate": 0.04,
+          "reg_lambda": 3.0,
+          "scale_pos_weight_multiplier": 1.8
+        },
+        "ensemble_weights": null,
+        "calibration_method": null,
+        "target_fpr": 0.01,
+        "drop_features": [],
+        "required_features": [],
+        "random_seed": 42
+      },
+      "expected_outcome": "Hypothesis: improves recall on minority fraud subtypes at FPR <= 1.0%.",
+      "potential_limitations": "Higher positive weighting can raise false positives if threshold is not re-optimized.",
+      "resource_requirements": "CPU < 60s, single XGBoost/calibration run",
+      "evaluation_criteria": "Improve recall without breaching max FPR or workload limits"
+    },
+    {
+      "hypothesis_id": "HYP_INC_21d0213871_IT1_03",
+      "proposed_strategy": "cost_sensitive_threshold_recalibration",
+      "technical_rationale": "Degradation recovery intervention: Recalibrating the operating alert threshold on the recent mature adaptation slice checks whether score-distribution shift alone can be corrected without retraining tree splits. RAG Evidence: [diag_INC_c4e4c9eb07: diag_INC_c4e4c9eb07] \"Diagnostic Report INC_c4e4c9eb07: Recover fraud recall on romance and persona:retiree, persona:student without breaching FPR <= 2% or review...\"; [diag_INC_f552a9ad1d: diag_INC_f552a9ad1d] \"Diagnostic Report INC_f552a9ad1d: Recover fraud recall on romance and overall without breaching FPR <= 2% or review workload limits. Finding...\"",
+      "supporting_evidence": [
+        "01_app_fraud_and_sepa_instant",
+        "02_invoice_fraud_and_bec_typologies"
+      ],
+      "required_features": [
+        "amount",
+        "log_amount"
+      ],
+      "required_data": "train + recent mature monitoring/adaptation cohort",
+      "affected_component": "xgboost_classifier",
+      "experimental_config": {
+        "operation": "adjust_threshold",
+        "train_source": "train_plus_recent_mature",
+        "eval_source": "adaptation_val",
+        "hyperparameters": {},
+        "ensemble_weights": null,
+        "calibration_method": null,
+        "target_fpr": 0.01,
+        "drop_features": [],
+        "required_features": [],
+        "random_seed": 42
+      },
+      "expected_outcome": "Hypothesis: aligns alert rate and cost at the 1.0% target FPR policy.",
+      "potential_limitations": "Cannot fix underlying feature ranking if new fraud patterns invert existing splits.",
+      "resource_requirements": "CPU < 60s, single XGBoost/calibration run",
+      "evaluation_criteria": "Improve recall without breaching max FPR or workload limits"
+    },
+    {
+      "hypothesis_id": "HYP_INC_21d0213871_IT1_04",
+      "proposed_strategy": "tune_regularized_shallow_xgboost",
+      "technical_rationale": "Degradation recovery intervention: Shallower trees (max_depth=4, min_child_weight=10) reduce overfitting to historical beneficiary shortcuts under distribution shift. RAG Evidence: [diag_INC_c4e4c9eb07: diag_INC_c4e4c9eb07] \"Diagnostic Report INC_c4e4c9eb07: Recover fraud recall on romance and persona:retiree, persona:student without breaching FPR <= 2% or review...\"; [diag_INC_f552a9ad1d: diag_INC_f552a9ad1d] \"Diagnostic Report INC_f552a9ad1d: Recover fraud recall on romance and overall without breaching FPR <= 2% or review workload limits. Finding...\"",
+      "supporting_evidence": [
+        "01_app_fraud_and_sepa_instant",
+        "02_invoice_fraud_and_bec_typologies"
+      ],
+      "required_features": [
+        "acct_freq_change_7d_vs_30d",
+        "acct_volume_change_7d_vs_30d"
+      ],
+      "required_data": "train + recent mature monitoring/adaptation cohort",
+      "affected_component": "xgboost_classifier",
+      "experimental_config": {
+        "operation": "tune_xgboost",
+        "train_source": "train_plus_recent_mature",
+        "eval_source": "adaptation_val",
+        "hyperparameters": {
+          "n_estimators": 350,
+          "max_depth": 4,
+          "min_child_weight": 10,
+          "subsample": 0.8,
+          "colsample_bytree": 0.75,
+          "reg_alpha": 0.5,
+          "reg_lambda": 2.5
+        },
+        "ensemble_weights": null,
+        "calibration_method": null,
+        "target_fpr": 0.01,
+        "drop_features": [],
+        "required_features": [],
+        "random_seed": 42
+      },
+      "expected_outcome": "Hypothesis: improves generalization on shifted transfer velocities at FPR <= 1.0%.",
+      "potential_limitations": "May slightly underfit complex nonlinear interactions if depth is too low.",
+      "resource_requirements": "CPU < 60s, single XGBoost/calibration run",
+      "evaluation_criteria": "Improve recall without breaching max FPR or workload limits"
+    }
+  ],
+  "experimental_results": [
+    {
+      "experiment_id": "EXP_7db14f6d87",
+      "candidate_model_id": "MDL_d6fce0f191",
+      "candidate_model_version": "v_cand_exp_7db14f6d87",
+      "incident_id": "INC_21d0213871",
+      "hypothesis_id": "HYP_INC_21d0213871_IT1_01",
+      "iteration": 1,
+      "operation": "retrain_recent_mature",
+      "dataset_version": "SynSEPA_lightweight",
+      "feature_version": "v2.0_behavioural_anomaly",
+      "hyperparameters": {
+        "n_estimators": 320,
+        "max_depth": 5,
+        "learning_rate": 0.05
+      },
+      "baseline_threshold": 0.133803,
+      "candidate_threshold": 0.532553,
+      "baseline_metrics": {
+        "threshold": 0.133803,
+        "transactions_processed": 21005,
+        "positive_labels": 142,
+        "fraud_alerts": 148,
+        "alert_rate": 0.007046,
+        "confusion_matrix": {
+          "tn": 20850,
+          "fp": 13,
+          "fn": 7,
+          "tp": 135
+        },
+        "precision": 0.912162,
+        "recall": 0.950704,
+        "f1_score": 0.931034,
+        "false_positive_rate": 0.000623,
+        "false_negative_rate": 0.049296,
+        "average_precision": 0.973556,
+        "roc_auc": 0.999861,
+        "brier_score": 0.000432,
+        "banking_operational": {
+          "total_amount_eur": 65855184.9,
+          "fraud_amount_detected_eur": 50837.94,
+          "fraud_amount_missed_eur": 1331.44,
+          "genuine_amount_flagged_eur": 771.13,
+          "alerts_per_10k_txns": 70.46
+        },
+        "operational_cost_eur": 3876.44,
+        "cost_breakdown": {
+          "threshold": 0.133803,
+          "missed_fraud_cost_eur": 1331.44,
+          "investigation_cost_eur": 2220.0,
+          "genuine_disruption_cost_eur": 325.0,
+          "total_estimated_operational_cost_eur": 3876.44,
+          "alerts_per_10k": 70.46,
+          "false_positive_rate": 0.000623,
+          "recall": 0.950704,
+          "cost_assumptions": {
+            "missed_fraud_cost_multiplier": 1.0,
+            "investigation_cost_eur": 15.0,
+            "genuine_disruption_cost_eur": 25.0,
+            "max_review_capacity_per_10k": 120,
+            "target_fpr": 0.01
+          }
+        }
+      },
+      "candidate_metrics": {
+        "threshold": 0.532553,
+        "transactions_processed": 21005,
+        "positive_labels": 142,
+        "fraud_alerts": 142,
+        "alert_rate": 0.00676,
+        "confusion_matrix": {
+          "tn": 20863,
+          "fp": 0,
+          "fn": 0,
+          "tp": 142
+        },
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1_score": 1.0,
+        "false_positive_rate": 0.0,
+        "false_negative_rate": 0.0,
+        "average_precision": 1.0,
+        "roc_auc": 1.0,
+        "brier_score": 6.5e-05,
+        "banking_operational": {
+          "total_amount_eur": 65855184.9,
+          "fraud_amount_detected_eur": 52169.38,
+          "fraud_amount_missed_eur": 0.0,
+          "genuine_amount_flagged_eur": 0.0,
+          "alerts_per_10k_txns": 67.6
+        },
+        "operational_cost_eur": 2130.0,
+        "cost_breakdown": {
+          "threshold": 0.532553,
+          "missed_fraud_cost_eur": 0.0,
+          "investigation_cost_eur": 2130.0,
+          "genuine_disruption_cost_eur": 0.0,
+          "total_estimated_operational_cost_eur": 2130.0,
+          "alerts_per_10k": 67.6,
+          "false_positive_rate": 0.0,
+          "recall": 1.0,
+          "cost_assumptions": {
+            "missed_fraud_cost_multiplier": 1.0,
+            "investigation_cost_eur": 15.0,
+            "genuine_disruption_cost_eur": 25.0,
+            "max_review_capacity_per_10k": 120,
+            "target_fpr": 0.01
+          }
+        }
+      },
+      "candidate_segments": {
+        "by_persona": {
+          "business": {
+            "threshold": 0.532553,
+            "transactions_processed": 5989,
+            "positive_labels": 0,
+            "fraud_alerts": 0,
+            "alert_rate": 0.0,
+            "confusion_matrix": {
+              "tn": 5989,
+              "fp": 0,
+              "fn": 0,
+              "tp": 0
+            },
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1_score": 0.0,
+            "false_positive_rate": 0.0,
+            "false_negative_rate": 0.0,
+            "average_precision": null,
+            "roc_auc": null,
+            "brier_score": 0.0,
+            "banking_operational": {
+              "total_amount_eur": 59801856.32,
+              "fraud_amount_detected_eur": 0.0,
+              "fraud_amount_missed_eur": 0.0,
+              "genuine_amount_flagged_eur": 0.0,
+              "alerts_per_10k_txns": 0.0
+            }
+          },
+          "employee": {
+            "threshold": 0.532553,
+            "transactions_processed": 7994,
+            "positive_labels": 58,
+            "fraud_alerts": 58,
+            "alert_rate": 0.007255,
+            "confusion_matrix": {
+              "tn": 7936,
+              "fp": 0,
+              "fn": 0,
+              "tp": 58
+            },
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1_score": 1.0,
+            "false_positive_rate": 0.0,
+            "false_negative_rate": 0.0,
+            "average_precision": 1.0,
+            "roc_auc": 1.0,
+            "brier_score": 0.000133,
+            "banking_operational": {
+              "total_amount_eur": 4668153.73,
+              "fraud_amount_detected_eur": 26927.03,
+              "fraud_amount_missed_eur": 0.0,
+              "genuine_amount_flagged_eur": 0.0,
+              "alerts_per_10k_txns": 72.55
+            }
+          },
+          "retiree": {
+            "threshold": 0.532553,
+            "transactions_processed": 1631,
+            "positive_labels": 44,
+            "fraud_alerts": 44,
+            "alert_rate": 0.026977,
+            "confusion_matrix": {
+              "tn": 1587,
+              "fp": 0,
+              "fn": 0,
+              "tp": 44
+            },
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1_score": 1.0,
+            "false_positive_rate": 0.0,
+            "false_negative_rate": 0.0,
+            "average_precision": 1.0,
+            "roc_auc": 1.0,
+            "brier_score": 0.000184,
+            "banking_operational": {
+              "total_amount_eur": 634603.3,
+              "fraud_amount_detected_eur": 10236.08,
+              "fraud_amount_missed_eur": 0.0,
+              "genuine_amount_flagged_eur": 0.0,
+              "alerts_per_10k_txns": 269.77
+            }
+          },
+          "student": {
+            "threshold": 0.532553,
+            "transactions_processed": 5391,
+            "positive_labels": 40,
+            "fraud_alerts": 40,
+            "alert_rate": 0.00742,
+            "confusion_matrix": {
+              "tn": 5351,
+              "fp": 0,
+              "fn": 0,
+              "tp": 40
+            },
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1_score": 1.0,
+            "false_positive_rate": 0.0,
+            "false_negative_rate": 0.0,
+            "average_precision": 1.0,
+            "roc_auc": 1.0,
+            "brier_score": 1e-06,
+            "banking_operational": {
+              "total_amount_eur": 750571.55,
+              "fraud_amount_detected_eur": 15006.27,
+              "fraud_amount_missed_eur": 0.0,
+              "genuine_amount_flagged_eur": 0.0,
+              "alerts_per_10k_txns": 74.2
+            }
+          }
+        },
+        "by_fraud_type": {
+          "romance": {
+            "count": 142,
+            "detected": 142,
+            "recall": 1.0,
+            "mean_predicted_prob": 1.0
+          }
+        }
+      },
+      "metric_differences": {
+        "recall_delta": 0.049296,
+        "precision_delta": 0.087838,
+        "fpr_delta": -0.000623,
+        "pr_auc_delta": 0.026444,
+        "operational_cost_delta_eur": -1746.44
+      },
+      "constraint_violations": [],
+      "feasible": true,
+      "training_runtime_sec": 2.663,
+      "artifact_path": "artifacts\\experiments\\INC_21d0213871\\EXP_7db14f6d87_bundle.joblib",
+      "status": "completed_feasible_improved",
+      "recommendation": "Promote to candidate pool"
+    },
+    {
+      "experiment_id": "EXP_5914fa353b",
+      "candidate_model_id": "MDL_02bedfe696",
+      "candidate_model_version": "v_cand_exp_5914fa353b",
+      "incident_id": "INC_21d0213871",
+      "hypothesis_id": "HYP_INC_21d0213871_IT1_02",
+      "iteration": 1,
+      "operation": "adjust_class_weight",
+      "dataset_version": "SynSEPA_lightweight",
+      "feature_version": "v2.0_behavioural_anomaly",
+      "hyperparameters": {
+        "n_estimators": 320,
+        "max_depth": 4,
+        "learning_rate": 0.04,
+        "reg_lambda": 3.0,
+        "scale_pos_weight_multiplier": 1.8
+      },
+      "baseline_threshold": 0.133803,
+      "candidate_threshold": 0.529216,
+      "baseline_metrics": {
+        "threshold": 0.133803,
+        "transactions_processed": 21005,
+        "positive_labels": 142,
+        "fraud_alerts": 148,
+        "alert_rate": 0.007046,
+        "confusion_matrix": {
+          "tn": 20850,
+          "fp": 13,
+          "fn": 7,
+          "tp": 135
+        },
+        "precision": 0.912162,
+        "recall": 0.950704,
+        "f1_score": 0.931034,
+        "false_positive_rate": 0.000623,
+        "false_negative_rate": 0.049296,
+        "average_precision": 0.973556,
+        "roc_auc": 0.999861,
+        "brier_score": 0.000432,
+        "banking_operational": {
+          "total_amount_eur": 65855184.9,
+          "fraud_amount_detected_eur": 50837.94,
+          "fraud_amount_missed_eur": 1331.44,
+          "genuine_amount_flagged_eur": 771.13,
+          "alerts_per_10k_txns": 70.46
+        },
+        "operational_cost_eur": 3876.44,
+        "cost_breakdown": {
+          "threshold": 0.133803,
+          "missed_fraud_cost_eur": 1331.44,
+          "investigation_cost_eur": 2220.0,
+          "genuine_disruption_cost_eur": 325.0,
+          "total_estimated_operational_cost_eur": 3876.44,
+          "alerts_per_10k": 70.46,
+          "false_positive_rate": 0.000623,
+          "recall": 0.950704,
+          "cost_assumptions": {
+            "missed_fraud_cost_multiplier": 1.0,
+            "investigation_cost_eur": 15.0,
+            "genuine_disruption_cost_eur": 25.0,
+            "max_review_capacity_per_10k": 120,
+            "target_fpr": 0.01
+          }
+        }
+      },
+      "candidate_metrics": {
+        "threshold": 0.529216,
+        "transactions_processed": 21005,
+        "positive_labels": 142,
+        "fraud_alerts": 142,
+        "alert_rate": 0.00676,
+        "confusion_matrix": {
+          "tn": 20863,
+          "fp": 0,
+          "fn": 0,
+          "tp": 142
+        },
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1_score": 1.0,
+        "false_positive_rate": 0.0,
+        "false_negative_rate": 0.0,
+        "average_precision": 1.0,
+        "roc_auc": 1.0,
+        "brier_score": 6.5e-05,
+        "banking_operational": {
+          "total_amount_eur": 65855184.9,
+          "fraud_amount_detected_eur": 52169.38,
+          "fraud_amount_missed_eur": 0.0,
+          "genuine_amount_flagged_eur": 0.0,
+          "alerts_per_10k_txns": 67.6
+        },
+        "operational_cost_eur": 2130.0,
+        "cost_breakdown": {
+          "threshold": 0.529216,
+          "missed_fraud_cost_eur": 0.0,
+          "investigation_cost_eur": 2130.0,
+          "genuine_disruption_cost_eur": 0.0,
+          "total_estimated_operational_cost_eur": 2130.0,
+          "alerts_per_10k": 67.6,
+          "false_positive_rate": 0.0,
+          "recall": 1.0,
+          "cost_assumptions": {
+            "missed_fraud_cost_multiplier": 1.0,
+            "investigation_cost_eur": 15.0,
+            "genuine_disruption_cost_eur": 25.0,
+            "max_review_capacity_per_10k": 120,
+            "target_fpr": 0.01
+          }
+        }
+      },
+      "candidate_segments": {
+        "by_persona": {
+          "business": {
+            "threshold": 0.529216,
+            "transactions_processed": 5989,
+            "positive_labels": 0,
+            "fraud_alerts": 0,
+            "alert_rate": 0.0,
+            "confusion_matrix": {
+              "tn": 5989,
+              "fp": 0,
+              "fn": 0,
+              "tp": 0
+            },
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1_score": 0.0,
+            "false_positive_rate": 0.0,
+            "false_negative_rate": 0.0,
+            "average_precision": null,
+            "roc_auc": null,
+            "brier_score": 0.0,
+            "banking_operational": {
+              "total_amount_eur": 59801856.32,
+              "fraud_amount_detected_eur": 0.0,
+              "fraud_amount_missed_eur": 0.0,
+              "genuine_amount_flagged_eur": 0.0,
+              "alerts_per_10k_txns": 0.0
+            }
+          },
+          "employee": {
+            "threshold": 0.529216,
+            "transactions_processed": 7994,
+            "positive_labels": 58,
+            "fraud_alerts": 58,
+            "alert_rate": 0.007255,
+            "confusion_matrix": {
+              "tn": 7936,
+              "fp": 0,
+              "fn": 0,
+              "tp": 58
+            },
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1_score": 1.0,
+            "false_positive_rate": 0.0,
+            "false_negative_rate": 0.0,
+            "average_precision": 1.0,
+            "roc_auc": 1.0,
+            "brier_score": 0.00013,
+            "banking_operational": {
+              "total_amount_eur": 4668153.73,
+              "fraud_amount_detected_eur": 26927.03,
+              "fraud_amount_missed_eur": 0.0,
+              "genuine_amount_flagged_eur": 0.0,
+              "alerts_per_10k_txns": 72.55
+            }
+          },
+          "retiree": {
+            "threshold": 0.529216,
+            "transactions_processed": 1631,
+            "positive_labels": 44,
+            "fraud_alerts": 44,
+            "alert_rate": 0.026977,
+            "confusion_matrix": {
+              "tn": 1587,
+              "fp": 0,
+              "fn": 0,
+              "tp": 44
+            },
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1_score": 1.0,
+            "false_positive_rate": 0.0,
+            "false_negative_rate": 0.0,
+            "average_precision": 1.0,
+            "roc_auc": 1.0,
+            "brier_score": 0.000202,
+            "banking_operational": {
+              "total_amount_eur": 634603.3,
+              "fraud_amount_detected_eur": 10236.08,
+              "fraud_amount_missed_eur": 0.0,
+              "genuine_amount_flagged_eur": 0.0,
+              "alerts_per_10k_txns": 269.77
+            }
+          },
+          "student": {
+            "threshold": 0.529216,
+            "transactions_processed": 5391,
+            "positive_labels": 40,
+            "fraud_alerts": 40,
+            "alert_rate": 0.00742,
+            "confusion_matrix": {
+              "tn": 5351,
+              "fp": 0,
+              "fn": 0,
+              "tp": 40
+            },
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1_score": 1.0,
+            "false_positive_rate": 0.0,
+            "false_negative_rate": 0.0,
+            "average_precision": 1.0,
+            "roc_auc": 1.0,
+            "brier_score": 1e-06,
+            "banking_operational": {
+              "total_amount_eur": 750571.55,
+              "fraud_amount_detected_eur": 15006.27,
+              "fraud_amount_missed_eur": 0.0,
+              "genuine_amount_flagged_eur": 0.0,
+              "alerts_per_10k_txns": 74.2
+            }
+          }
+        },
+        "by_fraud_type": {
+          "romance": {
+            "count": 142,
+            "detected": 142,
+            "recall": 1.0,
+            "mean_predicted_prob": 1.0
+          }
+        }
+      },
+      "metric_differences": {
+        "recall_delta": 0.049296,
+        "precision_delta": 0.087838,
+        "fpr_delta": -0.000623,
+        "pr_auc_delta": 0.026444,
+        "operational_cost_delta_eur": -1746.44
+      },
+      "constraint_violations": [],
+      "feasible": true,
+      "training_runtime_sec": 2.69,
+      "artifact_path": "artifacts\\experiments\\INC_21d0213871\\EXP_5914fa353b_bundle.joblib",
+      "status": "completed_feasible_improved",
+      "recommendation": "Promote to candidate pool"
+    },
+    {
+      "experiment_id": "EXP_6ee95973f2",
+      "candidate_model_id": "MDL_d27954eddd",
+      "candidate_model_version": "v_cand_exp_6ee95973f2",
+      "incident_id": "INC_21d0213871",
+      "hypothesis_id": "HYP_INC_21d0213871_IT1_03",
+      "iteration": 1,
+      "operation": "adjust_threshold",
+      "dataset_version": "SynSEPA_lightweight",
+      "feature_version": "v2.0_behavioural_anomaly",
+      "hyperparameters": {},
+      "baseline_threshold": 0.133803,
+      "candidate_threshold": 0.133803,
+      "baseline_metrics": {
+        "threshold": 0.133803,
+        "transactions_processed": 21005,
+        "positive_labels": 142,
+        "fraud_alerts": 148,
+        "alert_rate": 0.007046,
+        "confusion_matrix": {
+          "tn": 20850,
+          "fp": 13,
+          "fn": 7,
+          "tp": 135
+        },
+        "precision": 0.912162,
+        "recall": 0.950704,
+        "f1_score": 0.931034,
+        "false_positive_rate": 0.000623,
+        "false_negative_rate": 0.049296,
+        "average_precision": 0.973556,
+        "roc_auc": 0.999861,
+        "brier_score": 0.000432,
+        "banking_operational": {
+          "total_amount_eur": 65855184.9,
+          "fraud_amount_detected_eur": 50837.94,
+          "fraud_amount_missed_eur": 1331.44,
+          "genuine_amount_flagged_eur": 771.13,
+          "alerts_per_10k_txns": 70.46
+        },
+        "operational_cost_eur": 3876.44,
+        "cost_breakdown": {
+          "threshold": 0.133803,
+          "missed_fraud_cost_eur": 1331.44,
+          "investigation_cost_eur": 2220.0,
+          "genuine_disruption_cost_eur": 325.0,
+          "total_estimated_operational_cost_eur": 3876.44,
+          "alerts_per_10k": 70.46,
+          "false_positive_rate": 0.000623,
+          "recall": 0.950704,
+          "cost_assumptions": {
+            "missed_fraud_cost_multiplier": 1.0,
+            "investigation_cost_eur": 15.0,
+            "genuine_disruption_cost_eur": 25.0,
+            "max_review_capacity_per_10k": 120,
+            "target_fpr": 0.01
+          }
+        }
+      },
+      "candidate_metrics": {
+        "threshold": 0.133803,
+        "transactions_processed": 21005,
+        "positive_labels": 142,
+        "fraud_alerts": 148,
+        "alert_rate": 0.007046,
+        "confusion_matrix": {
+          "tn": 20850,
+          "fp": 13,
+          "fn": 7,
+          "tp": 135
+        },
+        "precision": 0.912162,
+        "recall": 0.950704,
+        "f1_score": 0.931034,
+        "false_positive_rate": 0.000623,
+        "false_negative_rate": 0.049296,
+        "average_precision": 0.973556,
+        "roc_auc": 0.999861,
+        "brier_score": 0.000432,
+        "banking_operational": {
+          "total_amount_eur": 65855184.9,
+          "fraud_amount_detected_eur": 50837.94,
+          "fraud_amount_missed_eur": 1331.44,
+          "genuine_amount_flagged_eur": 771.13,
+          "alerts_per_10k_txns": 70.46
+        },
+        "operational_cost_eur": 3876.44,
+        "cost_breakdown": {
+          "threshold": 0.133803,
+          "missed_fraud_cost_eur": 1331.44,
+          "investigation_cost_eur": 2220.0,
+          "genuine_disruption_cost_eur": 325.0,
+          "total_estimated_operational_cost_eur": 3876.44,
+          "alerts_per_10k": 70.46,
+          "false_positive_rate": 0.000623,
+          "recall": 0.950704,
+          "cost_assumptions": {
+            "missed_fraud_cost_multiplier": 1.0,
+            "investigation_cost_eur": 15.0,
+            "genuine_disruption_cost_eur": 25.0,
+            "max_review_capacity_per_10k": 120,
+            "target_fpr": 0.01
+          }
+        }
+      },
+      "candidate_segments": {
+        "by_persona": {
+          "business": {
+            "threshold": 0.133803,
+            "transactions_processed": 5989,
+            "positive_labels": 0,
+            "fraud_alerts": 0,
+            "alert_rate": 0.0,
+            "confusion_matrix": {
+              "tn": 5989,
+              "fp": 0,
+              "fn": 0,
+              "tp": 0
+            },
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1_score": 0.0,
+            "false_positive_rate": 0.0,
+            "false_negative_rate": 0.0,
+            "average_precision": null,
+            "roc_auc": null,
+            "brier_score": 0.0,
+            "banking_operational": {
+              "total_amount_eur": 59801856.32,
+              "fraud_amount_detected_eur": 0.0,
+              "fraud_amount_missed_eur": 0.0,
+              "genuine_amount_flagged_eur": 0.0,
+              "alerts_per_10k_txns": 0.0
+            }
+          },
+          "employee": {
+            "threshold": 0.133803,
+            "transactions_processed": 7994,
+            "positive_labels": 58,
+            "fraud_alerts": 70,
+            "alert_rate": 0.008757,
+            "confusion_matrix": {
+              "tn": 7923,
+              "fp": 13,
+              "fn": 1,
+              "tp": 57
+            },
+            "precision": 0.814286,
+            "recall": 0.982759,
+            "f1_score": 0.890625,
+            "false_positive_rate": 0.001638,
+            "false_negative_rate": 0.017241,
+            "average_precision": 0.972054,
+            "roc_auc": 0.999852,
+            "brier_score": 0.0005,
+            "banking_operational": {
+              "total_amount_eur": 4668153.73,
+              "fraud_amount_detected_eur": 26004.46,
+              "fraud_amount_missed_eur": 922.57,
+              "genuine_amount_flagged_eur": 771.13,
+              "alerts_per_10k_txns": 87.57
+            }
+          },
+          "retiree": {
+            "threshold": 0.133803,
+            "transactions_processed": 1631,
+            "positive_labels": 44,
+            "fraud_alerts": 40,
+            "alert_rate": 0.024525,
+            "confusion_matrix": {
+              "tn": 1587,
+              "fp": 0,
+              "fn": 4,
+              "tp": 40
+            },
+            "precision": 1.0,
+            "recall": 0.909091,
+            "f1_score": 0.952381,
+            "false_positive_rate": 0.0,
+            "false_negative_rate": 0.090909,
+            "average_precision": 0.976888,
+            "roc_auc": 0.99957,
+            "brier_score": 0.00206,
+            "banking_operational": {
+              "total_amount_eur": 634603.3,
+              "fraud_amount_detected_eur": 9983.61,
+              "fraud_amount_missed_eur": 252.47,
+              "genuine_amount_flagged_eur": 0.0,
+              "alerts_per_10k_txns": 245.25
+            }
+          },
+          "student": {
+            "threshold": 0.133803,
+            "transactions_processed": 5391,
+            "positive_labels": 40,
+            "fraud_alerts": 38,
+            "alert_rate": 0.007049,
+            "confusion_matrix": {
+              "tn": 5351,
+              "fp": 0,
+              "fn": 2,
+              "tp": 38
+            },
+            "precision": 1.0,
+            "recall": 0.95,
+            "f1_score": 0.974359,
+            "false_positive_rate": 0.0,
+            "false_negative_rate": 0.05,
+            "average_precision": 0.99,
+            "roc_auc": 0.999953,
+            "brier_score": 0.000317,
+            "banking_operational": {
+              "total_amount_eur": 750571.55,
+              "fraud_amount_detected_eur": 14849.87,
+              "fraud_amount_missed_eur": 156.4,
+              "genuine_amount_flagged_eur": 0.0,
+              "alerts_per_10k_txns": 70.49
+            }
+          }
+        },
+        "by_fraud_type": {
+          "romance": {
+            "count": 142,
+            "detected": 135,
+            "recall": 0.950704,
+            "mean_predicted_prob": 0.944336
+          }
+        }
+      },
+      "metric_differences": {
+        "recall_delta": 0.0,
+        "precision_delta": 0.0,
+        "fpr_delta": 0.0,
+        "pr_auc_delta": 0.0,
+        "operational_cost_delta_eur": 0.0
+      },
+      "constraint_violations": [],
+      "feasible": true,
+      "training_runtime_sec": 0.523,
+      "artifact_path": "artifacts\\experiments\\INC_21d0213871\\EXP_6ee95973f2_bundle.joblib",
+      "status": "completed_feasible_no_gain",
+      "recommendation": "Retain champion or refine hypothesis"
+    },
+    {
+      "experiment_id": "EXP_733c099e9c",
+      "candidate_model_id": "MDL_6d509cf4d8",
+      "candidate_model_version": "v_cand_exp_733c099e9c",
+      "incident_id": "INC_21d0213871",
+      "hypothesis_id": "HYP_INC_21d0213871_IT1_04",
+      "iteration": 1,
+      "operation": "tune_xgboost",
+      "dataset_version": "SynSEPA_lightweight",
+      "feature_version": "v2.0_behavioural_anomaly",
+      "hyperparameters": {
+        "n_estimators": 350,
+        "max_depth": 4,
+        "min_child_weight": 10,
+        "subsample": 0.8,
+        "colsample_bytree": 0.75,
+        "reg_alpha": 0.5,
+        "reg_lambda": 2.5
+      },
+      "baseline_threshold": 0.133803,
+      "candidate_threshold": 0.529474,
+      "baseline_metrics": {
+        "threshold": 0.133803,
+        "transactions_processed": 21005,
+        "positive_labels": 142,
+        "fraud_alerts": 148,
+        "alert_rate": 0.007046,
+        "confusion_matrix": {
+          "tn": 20850,
+          "fp": 13,
+          "fn": 7,
+          "tp": 135
+        },
+        "precision": 0.912162,
+        "recall": 0.950704,
+        "f1_score": 0.931034,
+        "false_positive_rate": 0.000623,
+        "false_negative_rate": 0.049296,
+        "average_precision": 0.973556,
+        "roc_auc": 0.999861,
+        "brier_score": 0.000432,
+        "banking_operational": {
+          "total_amount_eur": 65855184.9,
+          "fraud_amount_detected_eur": 50837.94,
+          "fraud_amount_missed_eur": 1331.44,
+          "genuine_amount_flagged_eur": 771.13,
+          "alerts_per_10k_txns": 70.46
+        },
+        "operational_cost_eur": 3876.44,
+        "cost_breakdown": {
+          "threshold": 0.133803,
+          "missed_fraud_cost_eur": 1331.44,
+          "investigation_cost_eur": 2220.0,
+          "genuine_disruption_cost_eur": 325.0,
+          "total_estimated_operational_cost_eur": 3876.44,
+          "alerts_per_10k": 70.46,
+          "false_positive_rate": 0.000623,
+          "recall": 0.950704,
+          "cost_assumptions": {
+            "missed_fraud_cost_multiplier": 1.0,
+            "investigation_cost_eur": 15.0,
+            "genuine_disruption_cost_eur": 25.0,
+            "max_review_capacity_per_10k": 120,
+            "target_fpr": 0.01
+          }
+        }
+      },
+      "candidate_metrics": {
+        "threshold": 0.529474,
+        "transactions_processed": 21005,
+        "positive_labels": 142,
+        "fraud_alerts": 142,
+        "alert_rate": 0.00676,
+        "confusion_matrix": {
+          "tn": 20863,
+          "fp": 0,
+          "fn": 0,
+          "tp": 142
+        },
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1_score": 1.0,
+        "false_positive_rate": 0.0,
+        "false_negative_rate": 0.0,
+        "average_precision": 1.0,
+        "roc_auc": 1.0,
+        "brier_score": 6.7e-05,
+        "banking_operational": {
+          "total_amount_eur": 65855184.9,
+          "fraud_amount_detected_eur": 52169.38,
+          "fraud_amount_missed_eur": 0.0,
+          "genuine_amount_flagged_eur": 0.0,
+          "alerts_per_10k_txns": 67.6
+        },
+        "operational_cost_eur": 2130.0,
+        "cost_breakdown": {
+          "threshold": 0.529474,
+          "missed_fraud_cost_eur": 0.0,
+          "investigation_cost_eur": 2130.0,
+          "genuine_disruption_cost_eur": 0.0,
+          "total_estimated_operational_cost_eur": 2130.0,
+          "alerts_per_10k": 67.6,
+          "false_positive_rate": 0.0,
+          "recall": 1.0,
+          "cost_assumptions": {
+            "missed_fraud_cost_multiplier": 1.0,
+            "investigation_cost_eur": 15.0,
+            "genuine_disruption_cost_eur": 25.0,
+            "max_review_capacity_per_10k": 120,
+            "target_fpr": 0.01
+          }
+        }
+      },
+      "candidate_segments": {
+        "by_persona": {
+          "business": {
+            "threshold": 0.529474,
+            "transactions_processed": 5989,
+            "positive_labels": 0,
+            "fraud_alerts": 0,
+            "alert_rate": 0.0,
+            "confusion_matrix": {
+              "tn": 5989,
+              "fp": 0,
+              "fn": 0,
+              "tp": 0
+            },
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1_score": 0.0,
+            "false_positive_rate": 0.0,
+            "false_negative_rate": 0.0,
+            "average_precision": null,
+            "roc_auc": null,
+            "brier_score": 0.0,
+            "banking_operational": {
+              "total_amount_eur": 59801856.32,
+              "fraud_amount_detected_eur": 0.0,
+              "fraud_amount_missed_eur": 0.0,
+              "genuine_amount_flagged_eur": 0.0,
+              "alerts_per_10k_txns": 0.0
+            }
+          },
+          "employee": {
+            "threshold": 0.529474,
+            "transactions_processed": 7994,
+            "positive_labels": 58,
+            "fraud_alerts": 58,
+            "alert_rate": 0.007255,
+            "confusion_matrix": {
+              "tn": 7936,
+              "fp": 0,
+              "fn": 0,
+              "tp": 58
+            },
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1_score": 1.0,
+            "false_positive_rate": 0.0,
+            "false_negative_rate": 0.0,
+            "average_precision": 1.0,
+            "roc_auc": 1.0,
+            "brier_score": 0.000137,
+            "banking_operational": {
+              "total_amount_eur": 4668153.73,
+              "fraud_amount_detected_eur": 26927.03,
+              "fraud_amount_missed_eur": 0.0,
+              "genuine_amount_flagged_eur": 0.0,
+              "alerts_per_10k_txns": 72.55
+            }
+          },
+          "retiree": {
+            "threshold": 0.529474,
+            "transactions_processed": 1631,
+            "positive_labels": 44,
+            "fraud_alerts": 44,
+            "alert_rate": 0.026977,
+            "confusion_matrix": {
+              "tn": 1587,
+              "fp": 0,
+              "fn": 0,
+              "tp": 44
+            },
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1_score": 1.0,
+            "false_positive_rate": 0.0,
+            "false_negative_rate": 0.0,
+            "average_precision": 1.0,
+            "roc_auc": 1.0,
+            "brier_score": 0.000197,
+            "banking_operational": {
+              "total_amount_eur": 634603.3,
+              "fraud_amount_detected_eur": 10236.08,
+              "fraud_amount_missed_eur": 0.0,
+              "genuine_amount_flagged_eur": 0.0,
+              "alerts_per_10k_txns": 269.77
+            }
+          },
+          "student": {
+            "threshold": 0.529474,
+            "transactions_processed": 5391,
+            "positive_labels": 40,
+            "fraud_alerts": 40,
+            "alert_rate": 0.00742,
+            "confusion_matrix": {
+              "tn": 5351,
+              "fp": 0,
+              "fn": 0,
+              "tp": 40
+            },
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1_score": 1.0,
+            "false_positive_rate": 0.0,
+            "false_negative_rate": 0.0,
+            "average_precision": 1.0,
+            "roc_auc": 1.0,
+            "brier_score": 0.0,
+            "banking_operational": {
+              "total_amount_eur": 750571.55,
+              "fraud_amount_detected_eur": 15006.27,
+              "fraud_amount_missed_eur": 0.0,
+              "genuine_amount_flagged_eur": 0.0,
+              "alerts_per_10k_txns": 74.2
+            }
+          }
+        },
+        "by_fraud_type": {
+          "romance": {
+            "count": 142,
+            "detected": 142,
+            "recall": 1.0,
+            "mean_predicted_prob": 1.0
+          }
+        }
+      },
+      "metric_differences": {
+        "recall_delta": 0.049296,
+        "precision_delta": 0.087838,
+        "fpr_delta": -0.000623,
+        "pr_auc_delta": 0.026444,
+        "operational_cost_delta_eur": -1746.44
+      },
+      "constraint_violations": [],
+      "feasible": true,
+      "training_runtime_sec": 2.624,
+      "artifact_path": "artifacts\\experiments\\INC_21d0213871\\EXP_733c099e9c_bundle.joblib",
+      "status": "completed_feasible_improved",
+      "recommendation": "Promote to candidate pool"
+    }
+  ],
+  "best_candidate": {
+    "experiment_id": "EXP_7db14f6d87",
+    "candidate_model_id": "MDL_d6fce0f191",
+    "candidate_model_version": "v_cand_exp_7db14f6d87",
+    "incident_id": "INC_21d0213871",
+    "hypothesis_id": "HYP_INC_21d0213871_IT1_01",
+    "iteration": 1,
+    "operation": "retrain_recent_mature",
+    "dataset_version": "SynSEPA_lightweight",
+    "feature_version": "v2.0_behavioural_anomaly",
+    "hyperparameters": {
+      "n_estimators": 320,
+      "max_depth": 5,
+      "learning_rate": 0.05
+    },
+    "baseline_threshold": 0.133803,
+    "candidate_threshold": 0.532553,
+    "baseline_metrics": {
+      "threshold": 0.133803,
+      "transactions_processed": 21005,
+      "positive_labels": 142,
+      "fraud_alerts": 148,
+      "alert_rate": 0.007046,
+      "confusion_matrix": {
+        "tn": 20850,
+        "fp": 13,
+        "fn": 7,
+        "tp": 135
+      },
+      "precision": 0.912162,
+      "recall": 0.950704,
+      "f1_score": 0.931034,
+      "false_positive_rate": 0.000623,
+      "false_negative_rate": 0.049296,
+      "average_precision": 0.973556,
+      "roc_auc": 0.999861,
+      "brier_score": 0.000432,
+      "banking_operational": {
+        "total_amount_eur": 65855184.9,
+        "fraud_amount_detected_eur": 50837.94,
+        "fraud_amount_missed_eur": 1331.44,
+        "genuine_amount_flagged_eur": 771.13,
+        "alerts_per_10k_txns": 70.46
+      },
+      "operational_cost_eur": 3876.44,
+      "cost_breakdown": {
+        "threshold": 0.133803,
+        "missed_fraud_cost_eur": 1331.44,
+        "investigation_cost_eur": 2220.0,
+        "genuine_disruption_cost_eur": 325.0,
+        "total_estimated_operational_cost_eur": 3876.44,
+        "alerts_per_10k": 70.46,
+        "false_positive_rate": 0.000623,
+        "recall": 0.950704,
+        "cost_assumptions": {
+          "missed_fraud_cost_multiplier": 1.0,
+          "investigation_cost_eur": 15.0,
+          "genuine_disruption_cost_eur": 25.0,
+          "max_review_capacity_per_10k": 120,
+          "target_fpr": 0.01
+        }
+      }
+    },
+    "candidate_metrics": {
+      "threshold": 0.532553,
+      "transactions_processed": 21005,
+      "positive_labels": 142,
+      "fraud_alerts": 142,
+      "alert_rate": 0.00676,
+      "confusion_matrix": {
+        "tn": 20863,
+        "fp": 0,
+        "fn": 0,
+        "tp": 142
+      },
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1_score": 1.0,
+      "false_positive_rate": 0.0,
+      "false_negative_rate": 0.0,
+      "average_precision": 1.0,
+      "roc_auc": 1.0,
+      "brier_score": 6.5e-05,
+      "banking_operational": {
+        "total_amount_eur": 65855184.9,
+        "fraud_amount_detected_eur": 52169.38,
+        "fraud_amount_missed_eur": 0.0,
+        "genuine_amount_flagged_eur": 0.0,
+        "alerts_per_10k_txns": 67.6
+      },
+      "operational_cost_eur": 2130.0,
+      "cost_breakdown": {
+        "threshold": 0.532553,
+        "missed_fraud_cost_eur": 0.0,
+        "investigation_cost_eur": 2130.0,
+        "genuine_disruption_cost_eur": 0.0,
+        "total_estimated_operational_cost_eur": 2130.0,
+        "alerts_per_10k": 67.6,
+        "false_positive_rate": 0.0,
+        "recall": 1.0,
+        "cost_assumptions": {
+          "missed_fraud_cost_multiplier": 1.0,
+          "investigation_cost_eur": 15.0,
+          "genuine_disruption_cost_eur": 25.0,
+          "max_review_capacity_per_10k": 120,
+          "target_fpr": 0.01
+        }
+      }
+    },
+    "candidate_segments": {
+      "by_persona": {
+        "business": {
+          "threshold": 0.532553,
+          "transactions_processed": 5989,
+          "positive_labels": 0,
+          "fraud_alerts": 0,
+          "alert_rate": 0.0,
+          "confusion_matrix": {
+            "tn": 5989,
+            "fp": 0,
+            "fn": 0,
+            "tp": 0
+          },
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1_score": 0.0,
+          "false_positive_rate": 0.0,
+          "false_negative_rate": 0.0,
+          "average_precision": null,
+          "roc_auc": null,
+          "brier_score": 0.0,
+          "banking_operational": {
+            "total_amount_eur": 59801856.32,
+            "fraud_amount_detected_eur": 0.0,
+            "fraud_amount_missed_eur": 0.0,
+            "genuine_amount_flagged_eur": 0.0,
+            "alerts_per_10k_txns": 0.0
+          }
+        },
+        "employee": {
+          "threshold": 0.532553,
+          "transactions_processed": 7994,
+          "positive_labels": 58,
+          "fraud_alerts": 58,
+          "alert_rate": 0.007255,
+          "confusion_matrix": {
+            "tn": 7936,
+            "fp": 0,
+            "fn": 0,
+            "tp": 58
+          },
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1_score": 1.0,
+          "false_positive_rate": 0.0,
+          "false_negative_rate": 0.0,
+          "average_precision": 1.0,
+          "roc_auc": 1.0,
+          "brier_score": 0.000133,
+          "banking_operational": {
+            "total_amount_eur": 4668153.73,
+            "fraud_amount_detected_eur": 26927.03,
+            "fraud_amount_missed_eur": 0.0,
+            "genuine_amount_flagged_eur": 0.0,
+            "alerts_per_10k_txns": 72.55
+          }
+        },
+        "retiree": {
+          "threshold": 0.532553,
+          "transactions_processed": 1631,
+          "positive_labels": 44,
+          "fraud_alerts": 44,
+          "alert_rate": 0.026977,
+          "confusion_matrix": {
+            "tn": 1587,
+            "fp": 0,
+            "fn": 0,
+            "tp": 44
+          },
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1_score": 1.0,
+          "false_positive_rate": 0.0,
+          "false_negative_rate": 0.0,
+          "average_precision": 1.0,
+          "roc_auc": 1.0,
+          "brier_score": 0.000184,
+          "banking_operational": {
+            "total_amount_eur": 634603.3,
+            "fraud_amount_detected_eur": 10236.08,
+            "fraud_amount_missed_eur": 0.0,
+            "genuine_amount_flagged_eur": 0.0,
+            "alerts_per_10k_txns": 269.77
+          }
+        },
+        "student": {
+          "threshold": 0.532553,
+          "transactions_processed": 5391,
+          "positive_labels": 40,
+          "fraud_alerts": 40,
+          "alert_rate": 0.00742,
+          "confusion_matrix": {
+            "tn": 5351,
+            "fp": 0,
+            "fn": 0,
+            "tp": 40
+          },
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1_score": 1.0,
+          "false_positive_rate": 0.0,
+          "false_negative_rate": 0.0,
+          "average_precision": 1.0,
+          "roc_auc": 1.0,
+          "brier_score": 1e-06,
+          "banking_operational": {
+            "total_amount_eur": 750571.55,
+            "fraud_amount_detected_eur": 15006.27,
+            "fraud_amount_missed_eur": 0.0,
+            "genuine_amount_flagged_eur": 0.0,
+            "alerts_per_10k_txns": 74.2
+          }
+        }
+      },
+      "by_fraud_type": {
+        "romance": {
+          "count": 142,
+          "detected": 142,
+          "recall": 1.0,
+          "mean_predicted_prob": 1.0
+        }
+      }
+    },
+    "metric_differences": {
+      "recall_delta": 0.049296,
+      "precision_delta": 0.087838,
+      "fpr_delta": -0.000623,
+      "pr_auc_delta": 0.026444,
+      "operational_cost_delta_eur": -1746.44
+    },
+    "constraint_violations": [],
+    "feasible": true,
+    "training_runtime_sec": 2.663,
+    "artifact_path": "artifacts\\experiments\\INC_21d0213871\\EXP_7db14f6d87_bundle.joblib",
+    "status": "completed_feasible_improved",
+    "recommendation": "Promote to candidate pool"
+  },
+  "iteration_number": 1,
+  "remaining_budget": {
+    "iterations_left": 1,
+    "experiments_left": 2
+  },
+  "validation_status": {
+    "candidate_model_id": "MDL_d6fce0f191",
+    "candidate_model_version": "v_cand_exp_7db14f6d87",
+    "champion_model_version": "v1.0_phase4",
+    "holdout_rows": 41911,
+    "passed": true,
+    "failures": [],
+    "leakage_check_passed": true,
+    "reproducibility_check_passed": true,
+    "latency_ms_per_txn": 0.00209,
+    "champion_holdout_metrics": {
+      "threshold": 0.133803,
+      "transactions_processed": 41911,
+      "positive_labels": 399,
+      "fraud_alerts": 21,
+      "alert_rate": 0.000501,
+      "confusion_matrix": {
+        "tn": 41499,
+        "fp": 13,
+        "fn": 391,
+        "tp": 8
+      },
+      "precision": 0.380952,
+      "recall": 0.02005,
+      "f1_score": 0.038095,
+      "false_positive_rate": 0.000313,
+      "false_negative_rate": 0.97995,
+      "average_precision": 0.179217,
+      "roc_auc": 0.664997,
+      "brier_score": 0.008675,
+      "banking_operational": {
+        "total_amount_eur": 140903036.6,
+        "fraud_amount_detected_eur": 10640.94,
+        "fraud_amount_missed_eur": 6867844.04,
+        "genuine_amount_flagged_eur": 696.1,
+        "alerts_per_10k_txns": 5.01
+      },
+      "inference_total_seconds": 0.0938,
+      "inference_ms_per_1k_txns": 2.2378,
+      "ece": 0.008618
+    },
+    "candidate_holdout_metrics": {
+      "threshold": 0.532553,
+      "transactions_processed": 41911,
+      "positive_labels": 399,
+      "fraud_alerts": 10,
+      "alert_rate": 0.000239,
+      "confusion_matrix": {
+        "tn": 41512,
+        "fp": 0,
+        "fn": 389,
+        "tp": 10
+      },
+      "precision": 1.0,
+      "recall": 0.025063,
+      "f1_score": 0.0489,
+      "false_positive_rate": 0.0,
+      "false_negative_rate": 0.974937,
+      "average_precision": 0.034344,
+      "roc_auc": 0.511345,
+      "brier_score": 0.009329,
+      "banking_operational": {
+        "total_amount_eur": 140903036.6,
+        "fraud_amount_detected_eur": 14727.83,
+        "fraud_amount_missed_eur": 6863757.15,
+        "genuine_amount_flagged_eur": 0.0,
+        "alerts_per_10k_txns": 2.39
+      },
+      "inference_total_seconds": 0.0876,
+      "inference_ms_per_1k_txns": 2.0906,
+      "ece": 0.009151
+    },
+    "champion_holdout_segments": {
+      "by_persona": {
+        "business": {
+          "threshold": 0.133803,
+          "transactions_processed": 12129,
+          "positive_labels": 191,
+          "fraud_alerts": 0,
+          "alert_rate": 0.0,
+          "confusion_matrix": {
+            "tn": 11938,
+            "fp": 0,
+            "fn": 191,
+            "tp": 0
+          },
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1_score": 0.0,
+          "false_positive_rate": 0.0,
+          "false_negative_rate": 1.0,
+          "average_precision": 0.015747,
+          "roc_auc": 0.5,
+          "brier_score": 0.015747,
+          "banking_operational": {
+            "total_amount_eur": 125588426.81,
+            "fraud_amount_detected_eur": 0.0,
+            "fraud_amount_missed_eur": 3803462.32,
+            "genuine_amount_flagged_eur": 0.0,
+            "alerts_per_10k_txns": 0.0
+          }
+        },
+        "employee": {
+          "threshold": 0.133803,
+          "transactions_processed": 15977,
+          "positive_labels": 158,
+          "fraud_alerts": 17,
+          "alert_rate": 0.001064,
+          "confusion_matrix": {
+            "tn": 15806,
+            "fp": 13,
+            "fn": 154,
+            "tp": 4
+          },
+          "precision": 0.235294,
+          "recall": 0.025316,
+          "f1_score": 0.045714,
+          "false_positive_rate": 0.000822,
+          "false_negative_rate": 0.974684,
+          "average_precision": 0.347004,
+          "roc_auc": 0.825724,
+          "brier_score": 0.008272,
+          "banking_operational": {
+            "total_amount_eur": 12074203.91,
+            "fraud_amount_detected_eur": 7039.75,
+            "fraud_amount_missed_eur": 2610083.05,
+            "genuine_amount_flagged_eur": 696.1,
+            "alerts_per_10k_txns": 10.64
+          }
+        },
+        "retiree": {
+          "threshold": 0.133803,
+          "transactions_processed": 3128,
+          "positive_labels": 47,
+          "fraud_alerts": 2,
+          "alert_rate": 0.000639,
+          "confusion_matrix": {
+            "tn": 3081,
+            "fp": 0,
+            "fn": 45,
+            "tp": 2
+          },
+          "precision": 1.0,
+          "recall": 0.042553,
+          "f1_score": 0.081633,
+          "false_positive_rate": 0.0,
+          "false_negative_rate": 0.957447,
+          "average_precision": 0.331748,
+          "roc_auc": 0.773333,
+          "brier_score": 0.012593,
+          "banking_operational": {
+            "total_amount_eur": 1735275.59,
+            "fraud_amount_detected_eur": 1931.58,
+            "fraud_amount_missed_eur": 452504.73,
+            "genuine_amount_flagged_eur": 0.0,
+            "alerts_per_10k_txns": 6.39
+          }
+        },
+        "student": {
+          "threshold": 0.133803,
+          "transactions_processed": 10677,
+          "positive_labels": 3,
+          "fraud_alerts": 2,
+          "alert_rate": 0.000187,
+          "confusion_matrix": {
+            "tn": 10674,
+            "fp": 0,
+            "fn": 1,
+            "tp": 2
+          },
+          "precision": 1.0,
+          "recall": 0.666667,
+          "f1_score": 0.8,
+          "false_positive_rate": 0.0,
+          "false_negative_rate": 0.333333,
+          "average_precision": 0.722222,
+          "roc_auc": 0.999766,
+          "brier_score": 9.6e-05,
+          "banking_operational": {
+            "total_amount_eur": 1505130.29,
+            "fraud_amount_detected_eur": 1669.61,
+            "fraud_amount_missed_eur": 1793.94,
+            "genuine_amount_flagged_eur": 0.0,
+            "alerts_per_10k_txns": 1.87
+          }
+        }
+      },
+      "by_fraud_type": {
+        "ceo": {
+          "count": 68,
+          "detected": 0,
+          "recall": 0.0,
+          "mean_predicted_prob": 0.0
+        },
+        "impersonation": {
+          "count": 198,
+          "detected": 0,
+          "recall": 0.0,
+          "mean_predicted_prob": 0.083002
+        },
+        "invoice": {
+          "count": 123,
+          "detected": 0,
+          "recall": 0.0,
+          "mean_predicted_prob": 0.0
+        },
+        "romance": {
+          "count": 10,
+          "detected": 8,
+          "recall": 0.8,
+          "mean_predicted_prob": 0.800245
+        }
+      }
+    },
+    "candidate_holdout_segments": {
+      "by_persona": {
+        "business": {
+          "threshold": 0.532553,
+          "transactions_processed": 12129,
+          "positive_labels": 191,
+          "fraud_alerts": 0,
+          "alert_rate": 0.0,
+          "confusion_matrix": {
+            "tn": 11938,
+            "fp": 0,
+            "fn": 191,
+            "tp": 0
+          },
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1_score": 0.0,
+          "false_positive_rate": 0.0,
+          "false_negative_rate": 1.0,
+          "average_precision": 0.015747,
+          "roc_auc": 0.5,
+          "brier_score": 0.015747,
+          "banking_operational": {
+            "total_amount_eur": 125588426.81,
+            "fraud_amount_detected_eur": 0.0,
+            "fraud_amount_missed_eur": 3803462.32,
+            "genuine_amount_flagged_eur": 0.0,
+            "alerts_per_10k_txns": 0.0
+          }
+        },
+        "employee": {
+          "threshold": 0.532553,
+          "transactions_processed": 15977,
+          "positive_labels": 158,
+          "fraud_alerts": 4,
+          "alert_rate": 0.00025,
+          "confusion_matrix": {
+            "tn": 15819,
+            "fp": 0,
+            "fn": 154,
+            "tp": 4
+          },
+          "precision": 1.0,
+          "recall": 0.025316,
+          "f1_score": 0.049383,
+          "false_positive_rate": 0.0,
+          "false_negative_rate": 0.974684,
+          "average_precision": 0.034955,
+          "roc_auc": 0.510101,
+          "brier_score": 0.009752,
+          "banking_operational": {
+            "total_amount_eur": 12074203.91,
+            "fraud_amount_detected_eur": 7039.75,
+            "fraud_amount_missed_eur": 2610083.05,
+            "genuine_amount_flagged_eur": 0.0,
+            "alerts_per_10k_txns": 2.5
+          }
+        },
+        "retiree": {
+          "threshold": 0.532553,
+          "transactions_processed": 3128,
+          "positive_labels": 47,
+          "fraud_alerts": 3,
+          "alert_rate": 0.000959,
+          "confusion_matrix": {
+            "tn": 3081,
+            "fp": 0,
+            "fn": 44,
+            "tp": 3
+          },
+          "precision": 1.0,
+          "recall": 0.06383,
+          "f1_score": 0.12,
+          "false_positive_rate": 0.0,
+          "false_negative_rate": 0.93617,
+          "average_precision": 0.077896,
+          "roc_auc": 0.52994,
+          "brier_score": 0.014109,
+          "banking_operational": {
+            "total_amount_eur": 1735275.59,
+            "fraud_amount_detected_eur": 4224.53,
+            "fraud_amount_missed_eur": 450211.78,
+            "genuine_amount_flagged_eur": 0.0,
+            "alerts_per_10k_txns": 9.59
+          }
+        },
+        "student": {
+          "threshold": 0.532553,
+          "transactions_processed": 10677,
+          "positive_labels": 3,
+          "fraud_alerts": 3,
+          "alert_rate": 0.000281,
+          "confusion_matrix": {
+            "tn": 10674,
+            "fp": 0,
+            "fn": 0,
+            "tp": 3
+          },
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1_score": 1.0,
+          "false_positive_rate": 0.0,
+          "false_negative_rate": 0.0,
+          "average_precision": 1.0,
+          "roc_auc": 1.0,
+          "brier_score": 3e-06,
+          "banking_operational": {
+            "total_amount_eur": 1505130.29,
+            "fraud_amount_detected_eur": 3463.55,
+            "fraud_amount_missed_eur": 0.0,
+            "genuine_amount_flagged_eur": 0.0,
+            "alerts_per_10k_txns": 2.81
+          }
+        }
+      },
+      "by_fraud_type": {
+        "ceo": {
+          "count": 68,
+          "detected": 0,
+          "recall": 0.0,
+          "mean_predicted_prob": 0.0
+        },
+        "impersonation": {
+          "count": 198,
+          "detected": 0,
+          "recall": 0.0,
+          "mean_predicted_prob": 0.0
+        },
+        "invoice": {
+          "count": 123,
+          "detected": 0,
+          "recall": 0.0,
+          "mean_predicted_prob": 0.0
+        },
+        "romance": {
+          "count": 10,
+          "detected": 10,
+          "recall": 1.0,
+          "mean_predicted_prob": 0.980143
+        }
+      }
+    }
+  },
+  "workflow_status": "running",
+  "current_node": "independent_validation",
+  "events_log": [
+    {
+      "timestamp": "2026-12-13T18:01:39.405973+00:00",
+      "node": "receive_alert",
+      "message": "Monitoring alert received",
+      "details": {
+        "alert_id": "ALT_4b6a937893",
+        "alert_type": "component_disagreement",
+        "severity": "medium",
+        "affected_segment": "overall",
+        "summary": "High tabular vs anomaly disagreement rate (44.54%)"
+      }
+    },
+    {
+      "timestamp": "2026-12-13T18:01:39.419266+00:00",
+      "node": "validate_alert",
+      "message": "Validated alert type=component_disagreement",
+      "details": {}
+    },
+    {
+      "timestamp": "2026-12-13T18:01:49.840857+00:00",
+      "node": "diagnostic_agent",
+      "message": "Diagnosis complete (sufficient_evidence=True)",
+      "details": {}
+    },
+    {
+      "timestamp": "2026-12-13T18:01:49.855471+00:00",
+      "node": "validate_diagnosis",
+      "message": "Confirmed findings=3",
+      "details": {}
+    },
+    {
+      "timestamp": "2026-12-13T18:01:55.222363+00:00",
+      "node": "research_agent",
+      "message": "Iteration 1: generated 4 validated hypotheses",
+      "details": {}
+    },
+    {
+      "timestamp": "2026-12-13T18:01:55.225048+00:00",
+      "node": "validate_hypotheses",
+      "message": "Approved 4 hypotheses for experimentation",
+      "details": {}
+    },
+    {
+      "timestamp": "2026-12-13T18:02:09.979885+00:00",
+      "node": "experimentation_agent",
+      "message": "Completed 4 ML experiments",
+      "details": {}
+    },
+    {
+      "timestamp": "2026-12-13T18:02:09.994044+00:00",
+      "node": "aggregate_experiment_results",
+      "message": "Total accumulated experiments=4",
+      "details": {}
+    },
+    {
+      "timestamp": "2026-12-13T18:02:10.007551+00:00",
+      "node": "evaluate_candidates",
+      "message": "Best feasible candidate=MDL_d6fce0f191",
+      "details": {}
+    },
+    {
+      "timestamp": "2026-12-13T18:02:10.745416+00:00",
+      "node": "independent_validation",
+      "message": "Holdout validation passed=True",
+      "details": {
+        "failures": []
+      }
+    }
+  ]
+}
